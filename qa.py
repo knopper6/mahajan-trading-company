@@ -125,9 +125,13 @@ with sync_playwright() as w:
     p.set_viewport_size({"width": 320, "height": 700})
     p.focus("#toggle")
     p.keyboard.press("Enter")
-    p.focus("summary")
+    p.keyboard.press("Tab")
+    assert p.evaluate("document.activeElement.textContent") == "Home"
+    p.keyboard.press("Tab")
+    assert p.evaluate("document.activeElement.textContent") == "Products"
     p.keyboard.press("Enter")
     p.keyboard.press("Tab")
+    assert p.evaluate("document.activeElement.pathname") == "/catalog"
     with p.expect_navigation(url=base + "/catalog"):
         p.keyboard.press("Enter")
     p.goto(base + "/contact?category=waterproof-sandpaper")
