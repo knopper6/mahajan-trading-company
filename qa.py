@@ -128,8 +128,8 @@ with sync_playwright() as w:
     p.focus("summary")
     p.keyboard.press("Enter")
     p.keyboard.press("Tab")
-    p.keyboard.press("Enter")
-    p.wait_for_load_state()
+    with p.expect_navigation(url=base + "/catalog"):
+        p.keyboard.press("Enter")
     p.goto(base + "/contact?category=waterproof-sandpaper")
     p.evaluate("window.open=url=>window.draft=url")
     p.fill("[name=Mobile]", "123")
