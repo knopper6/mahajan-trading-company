@@ -69,11 +69,12 @@
   </g>
 
   <!-- Roll sizes note box -->
-  <g transform="translate(768,204)">
-    <rect width="156" height="82" rx="2" fill="#EFEAE1" stroke="#C7BEB0" stroke-width="1.4"/>
-    <text x="12" y="22" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#9A2D18">COMMON ROLL SIZES</text>
-    <text x="12" y="40" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#201A16">93 mm × 5 m · 115 × 3 m</text>
-    <text x="12" y="56" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#201A16">115 mm × 5 m · 25 m</text>
-    <text x="12" y="72" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#201A16">115 mm × 50 m · 25–1350</text>
+  <g transform="translate(754,196)">
+    <rect width="174" height="96" rx="2" fill="#EFEAE1" stroke="#C7BEB0" stroke-width="1.4"/>
+    <text x="12" y="21" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="600" fill="#9A2D18">COMMON ROLL SIZES</text>
+    <text x="12" y="39" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#201A16">93 mm × 5 m</text>
+    <text x="12" y="55" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#201A16">115 mm × 3 m · 5 m</text>
+    <text x="12" y="71" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#201A16">115 mm × 25 m · 50 m</text>
+    <text x="12" y="87" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#201A16">Jumbo: 25–1350 mm</text>
   </g>
 </svg>

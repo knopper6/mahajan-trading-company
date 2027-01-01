@@ -9,8 +9,9 @@
   <g transform="translate(24,58)">
     <text x="0" y="14" font-family="'IBM Plex Sans', sans-serif" font-size="13" font-weight="700" fill="#201A16">4-Layer Structure</text>
     <!-- Backing -->
-    <rect x="0" y="128" width="230" height="36" fill="#201A16"/>
-    <text x="115" y="150" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#F5F1EA">BACKING (Paper / Cloth / Film / Net)</text>
+    <rect x="0" y="128" width="230" height="44" fill="#201A16"/>
+    <text x="115" y="147" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#F5F1EA">BACKING</text>
+    <text x="115" y="162" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#D5CCC0">Paper · Cloth · Film · Net</text>
     <!-- Make coat -->
     <rect x="0" y="108" width="230" height="20" fill="#B6A58F"/>
     <!-- Grains -->
@@ -85,5 +86,5 @@
     <text x="73" y="160" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#9A2D18">Highest stock removal</text>
   </g>
 
-  <text x="446" y="258" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#5D544C">Note: Extra-open and perforated PA net backings further reduce loading on primers, sealers, and resinous woods.</text>
+  <text x="932" y="258" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#5D544C">Extra-open &amp; perforated PA net backings reduce clogging on primers, sealers, and softwoods.</text>
 </svg>
