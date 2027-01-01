@@ -82,6 +82,20 @@ with sync_playwright() as w:
     print("layout, console, accessibility", errors)
     p.goto(base + "/")
     p.wait_for_selector("#count")
+    assert p.evaluate(
+        "async () => {await document.fonts.ready; return ['Oswald','Archivo'].every(name=>[...document.fonts].some(f=>f.family===name && f.status==='loaded'))}"
+    )
+    for width in [320, 375, 390, 430, 768, 1024, 1280, 1440]:
+        p.set_viewport_size({"width": width, "height": 850})
+        assert p.evaluate("""() => {
+            const frame = document.querySelector('.sample > div').getBoundingClientRect()
+            return [...document.querySelectorAll('.pin')].every(pin=>{
+                const rect=pin.getBoundingClientRect()
+                return rect.left>=frame.left && rect.right<=frame.right &&
+                        rect.top>=frame.top && rect.bottom<=frame.bottom
+            })
+        }"""), width
+    assert p.locator(".families [aria-label^='WhatsApp quote for']").count() == 13
     product_paths = {x for x in urls if x.startswith("/products/")}
     assert (
         set(

@@ -71,18 +71,20 @@ def path(p):
     return "/products/" + p["slug"]
 
 
-def wa(product="abrasives", label="WhatsApp quote"):
-    return link(
+def wa(product="abrasives", label="WhatsApp quote", *, icon=False):
+    url = (
         "https://wa.me/"
         + phone
         + "?text="
         + quote(
             f"Hello Mahajan Traders,\n\nPlease quote for {product}. Please share your best price and availability.",
             safe="",
-        ),
-        label,
-        "btn",
+        )
     )
+    if icon:
+        title = "WhatsApp quote for " + e(product)
+        return f'<a class="btn" href="{e(url)}" title="{title}" aria-label="{title}">{symbol("chat")}</a>'
+    return link(url, label, "btn")
 
 
 def fragment(name):
@@ -123,12 +125,31 @@ def menu(name, mapping):
 logo = (
     '<img src="/assets/brand.webp" alt="Mahajan Traders home" width="880" height="231">'
 )
-header = f"""<a href="#main" class="skip">Skip to content</a><div class="bar" role="region" aria-label="Business information"><div class="wrap">Sahibabad, Ghaziabad · Pan-India supply <span>{call}　 {mail}</span></div></div>
+
+
+def masthead(home):
+    if home:
+        location = "<div>" + symbol("place") + "Sahibabad, Ghaziabad, India</div>"
+        contact = f'<a href="tel:+{phone}">{symbol("phone")}+{phone}</a> <a href="mailto:{email}">{symbol("mail")}{email}</a>'
+    else:
+        location = "Sahibabad, Ghaziabad · Pan-India supply"
+        contact = f"{call}　 {mail}"
+    return f"""<a href="#main" class="skip">Skip to content</a><div class="bar" role="region" aria-label="Business information"><div class="wrap">{location} <span>{contact}</span></div></div>
 <header><div class="wrap"><a href="/">{logo}</a><button id="toggle" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav" aria-label="Main"><a href="/">Home</a>{menu("Products", {"All products & specifications": "/catalog", **products})}{menu("Industries", industries)}
-<a href="/grit-guide">Grit Guide</a>{menu("Locations", locations)}<a href="/#about-mahajan-traders">About Us</a><a href="/contact">Contact</a></nav><a class="btn" href="/contact#quick-inquiry">Get Quote</a></div></header>"""
-footer = f"""<footer><div class="wrap grid"><div><strong>Mahajan Traders</strong><p>{address}, India</p>{call}<br>{mail}</div><div>{links({"Product catalogue": "/catalog", "Knowledge Centre": "/grit-guide", "Technical charts": "/catalog#technical-diagrams", "Contact & quotations": "/contact"})}</div><div>{download}<p>GSTIN {biz["gst"]}<br>{biz["udyam"]}</p></div></div></footer>
+<a href="/grit-guide">Grit Guide</a>{menu("Locations", locations)}<a href="/#about-mahajan-traders">About Us</a><a href="/contact">Contact</a></nav><a class="btn" href="/contact#quick-inquiry">{symbol("quote") if home else ""}Get Quote</a></div></header>"""
+
+
+def foot(home):
+    name = (
+        '<img src="/assets/logo-mahajan-traders-footer.webp" width="880" height="231" alt="Mahajan Traders" loading="lazy">'
+        if home
+        else "<strong>Mahajan Traders</strong>"
+    )
+    return f"""<footer><div class="wrap grid"><div>{name}<p>{address}, India</p>{call}<br>{mail}</div><div>{links({"Product catalogue": "/catalog", "Knowledge Centre": "/grit-guide", "Technical charts": "/catalog#technical-diagrams", "Contact & quotations": "/contact"})}</div><div>{pdf_link() if home else download}<p>GSTIN {biz["gst"]}<br>{biz["udyam"]}</p></div></div></footer>
 <div class="mobile" role="navigation" aria-label="Quick contact">{link("tel:+" + phone, "Call")}{wa(label="WhatsApp")}</div>"""
+
+
 urls = []
 
 
@@ -193,8 +214,11 @@ def page(route, title, desc, body, p=None):
             }
         )
     meta = '<meta name="robots" content="noindex">' if route == "/404" else ""
-    if route == "/":
-        meta += '<link rel="stylesheet" href="/home.css">'
+    home_css = (
+        '<link rel="preload" href="/assets/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/home.css">'
+        if route == "/"
+        else ""
+    )
     ga = os.getenv("GA4_ID", "")
     token = os.getenv("GSC_TOKEN", "")
     if token:
@@ -206,9 +230,9 @@ def page(route, title, desc, body, p=None):
     html = f'''<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{img}"><meta name="twitter:card" content="summary_large_image">{meta}
-<link rel="icon" href="/favicon.png"><link rel="manifest" href="/site.webmanifest"><link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="/favicon.png"><link rel="manifest" href="/site.webmanifest"><link rel="stylesheet" href="/styles.css">{home_css}
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph})}</script><script type="module" src="/app.mjs"></script></head>
-<body>{header}<main class="wrap" id="main">{trail}{body}</main>{footer}</body></html>'''
+<body>{masthead(route == "/")}<main class="wrap" id="main">{trail}{body}</main>{foot(route == "/")}</body></html>'''
     target = out / ((route.strip("/") or "index") + ".html")
     target.parent.mkdir(exist_ok=True)
     target.write_text(html)
@@ -262,7 +286,12 @@ def quotation(buyer=False):
         if buyer
         else ""
     )
-    return f'''<section id="quick-inquiry"><small>Wholesale · Retail · Dealership</small><h2>Request a quotation</h2><p>Choose a product group or describe your requirement. Other fields are optional.</p>
+    intro = (
+        "<div><h2>Request a quotation</h2><p>Choose a product group or describe your requirement. Other fields are optional.</p></div>"
+        if buyer
+        else "<small>Wholesale · Retail · Dealership</small><h2>Request a quotation</h2><p>Choose a product group or describe your requirement. Other fields are optional.</p>"
+    )
+    return f'''<section id="quick-inquiry">{intro}
 <form method="dialog" id="quote" data-phone="{phone}" data-email="{email}">
 {select("Category", "Product group", categories, "Help me choose")}
 <label>Specific product<input name="Product" list="formats" maxlength="100"></label><datalist id="formats">{options({r["name"]: r["name"] for p in data for r in p["items"]})}</datalist>
@@ -312,14 +341,41 @@ def table(groups):
     )
 
 
-def faq(items):
-    return "<h2>Frequently asked questions</h2>" + "".join(
+def faq(items, *, grouped=False):
+    rows = "".join(
         f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in items
+    )
+    return "<h2>Frequently asked questions</h2>" + (
+        f"<div>{rows}</div>" if grouped else rows
     )
 
 
 # A catalogue record can be referenced from several places on the homepage.
 by_slug = {p["slug"]: p for p in data}
+
+
+def symbol(key):
+    paths = {
+        "chat": "M4.1 17.1a9.4 9.4 0 1 1 3 3.1L2 22Zm4-10 1.6-.1 1.1 2.8-1.2 1.5a9 9 0 0 0 3.6 3.3l1.2-1.4 2.8 1.1c0 2.4-1.4 3.6-4.2 2.5-3.8-1.5-7.9-6.7-4.9-9.7Z",
+        "place": "M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
+        "phone": "M5 3H9L11 8L8 11Q10 15 14 16L17 13L22 15V19Q22 22 18 21Q5 19 3 6Q3 3 5 3Z",
+        "mail": "M2 5h20v14H2ZM2 6l10 8L22 6",
+        "shop": "M4 11v10h16V11M2 9l2-6h16l2 6a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0ZM9 21v-6h6v6M7 9l1-6m4 6V3m5 6-1-6",
+        "gst": "M14 2H4v20h16V8L14 2v6h6M8 12h8M8 16h5",
+        "msme": "M5 9a7 7 0 1 0 14 0 7 7 0 1 0-14 0M9 9l2 2 4-4M8 15l-2 7 6-3 6 3-2-7",
+        "truck": "M5 18H2V5h13v13H9m6-10h4l3 5v5h-1m-4 0h-2m0-5h7M5 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0m12 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0",
+        "search": "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6",
+        "download": "M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6",
+        "quote": "M3 4h18v13H9l-6 4ZM8 9h8m-8 4h5",
+        "next": "M4 12h16m-6-6 6 6-6 6",
+    }
+    return f'<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{paths[key]}"/></svg>'
+
+
+def pdf_link():
+    return (
+        f'<a href="/catalogue.pdf" download>{symbol("download")}Download catalogue</a>'
+    )
 
 
 def showcase():
@@ -334,7 +390,8 @@ def showcase():
         url = path(by_slug[slug])
         pins += f'<a href="{url}" aria-label="{i:02} {label}" class="pin pin-{i}">{i:02}</a>'
         legend += f'<a href="{url}"><span>{i:02}</span> {label}</a>'
-    return f'<figure class="sample"><div>{photo("h", True)}{pins}</div><figcaption>{legend}</figcaption></figure>'
+    image = photo("h", True).replace("44vw, 595px", "58vw, 850px")
+    return f'<figure class="sample"><div>{image}{pins}</div><figcaption>{legend}</figcaption></figure>'
 
 
 def directory():
@@ -342,7 +399,7 @@ def directory():
         (
             "d",
             "Sheets & hand finishing",
-            "For wood, wall putty, automotive paint and curved surfaces.",
+            "Wood, putty and paint",
             [
                 "waterproof-sandpaper",
                 "wood-wall-sandpaper",
@@ -353,7 +410,7 @@ def directory():
         (
             "r",
             "Rolls, belts & sleeves",
-            "For lathe work, panel calibration and internal grinding.",
+            "Turning and calibration",
             [
                 "emery-cloth-rolls",
                 "abrasive-cloth-rolls",
@@ -364,7 +421,7 @@ def directory():
         (
             "c",
             "Discs, wheels & pads",
-            "For orbital sanding, weld blending and satin finishes.",
+            "Sanding and weld blending",
             [
                 "velcro-sanding-discs",
                 "flap-wheels",
@@ -374,12 +431,34 @@ def directory():
             ],
         ),
     ]
+    labels = {
+        "waterproof-sandpaper": "Waterproof sandpaper",
+        "wood-wall-sandpaper": "Wood & wall sheets",
+        "sanding-sponges": "Sponges, film & mesh",
+        "steel-wool": "Steel wool",
+        "emery-cloth-rolls": "Emery sheets & rolls",
+        "abrasive-cloth-rolls": "Abrasive cloth rolls",
+        "sanding-belts": "Sanding belts",
+        "sanding-sleeves": "Sleeves & bands",
+        "velcro-sanding-discs": "Velcro & PSA discs",
+        "flap-wheels": "Flap wheels",
+        "flap-discs": "Flap discs",
+        "resin-fibre-discs": "Resin fibre discs",
+        "non-woven-abrasives": "Non-woven abrasives",
+    }
+    formats = {
+        "wood-wall-sandpaper": "Plain cloth discs",
+        "flap-wheels": "Bench & spindle",
+        "sanding-belts": "Narrow, wide & waterproof",
+        "flap-discs": "Type 27 / 29",
+    }
     sections = []
     for key, heading, intro, slugs in groups:
         items = ""
         for slug in slugs:
             p = by_slug[slug]
-            items += f'<li id="{p["anchor"]}">{link(path(p), p["name"])}{wa(p["name"], "WhatsApp")}</li>'
+            detail = f"<span>{e(formats[slug])}</span>" if slug in formats else ""
+            items += f'<li id="{p["anchor"]}"><a href="{path(p)}">{e(labels[slug])}{detail}</a>{wa(p["name"], icon=True)}</li>'
         sections.append(
             f"<article>{photo(key)}<h3>{e(heading)}</h3><p>{e(intro)}</p><ul>{items}</ul></article>"
         )
@@ -392,33 +471,33 @@ def workshop():
             "Automotive refinishing",
             "waterproof-sandpaper",
             "Ultra-Fine Wet Sheet",
-            "For fine work on clearcoat and headlight lenses, specify the finish you are correcting. Primer preparation needs a different grade.",
+            "Refine clearcoat or headlight lenses.",
             "/automotive-paint-sandpaper",
-            "See the paint stage chart",
+            "Paint stage chart",
         ),
         (
             "Metal fabrication",
             "flap-discs",
             "Flap Disc (T27 / T29)",
-            "For blending a weld or chamfering an edge, check the disc profile, grinder diameter and workpiece material.",
+            "Blend welds and edges.",
             "/catalog?app=metal",
-            "Compare metalworking abrasives",
+            "Metalworking range",
         ),
         (
             "Wood & furniture",
             "wood-wall-sandpaper",
             "Stearated Wood Paper",
-            "For sealer and lacquer, an open paper backing helps limit clogging. Tell us whether you are sanding a bare panel or a coated surface.",
+            "Limit clogging on lacquer.",
             "/catalog?app=wood",
-            "Compare woodworking formats",
+            "Woodworking range",
         ),
         (
             "Painting & wall preparation",
             "wood-wall-sandpaper",
             "Wall Putty Sheet",
-            "For dry sanding putty or plaster before painting, specify the surface condition and whether you use a hand block or a machine.",
+            "Smooth putty or plaster.",
             "/daily-use-sandpaper",
-            "See the household sanding guide",
+            "Hand sanding guide",
         ),
     ]
     items = ""
@@ -427,30 +506,30 @@ def workshop():
         record = next(r for r in p["items"] if r["name"] == name)
         grade = e(record["grade"].replace("-", "–"))
         items += f"""<article><h3>{e(heading)}</h3><div class="specimen">{link(path(p), name)}<strong>{grade}</strong></div>
-        <small>{e(record["grain"])} · {e(record["mode"])}</small>
-        <p>{e(note)}</p>{link(url, action + " →")}</article>"""
+        <small>{e(record["grain"])} / {e(record["mode"])}</small>
+        <p>{e(note)}</p>{link(url, action)}</article>"""
     return items
 
 
 home_faq = [
     (
-        "How do I ask for wholesale or dealership rates?",
+        "How do I get trade rates?",
         "List each format, size and grit with the quantity required. For resale, include your shop name, delivery PIN code and whether you need assorted packs, full rolls or cartons.",
     ),
     (
-        "Can I order a few sheets for a repair?",
+        "Can I buy individual sheets?",
         "Yes. We serve retail buyers as well as trade customers. Ask for the pack size and price for your chosen grade.",
     ),
     (
-        "Can I order a belt to fit my machine?",
+        "Can you supply custom belts?",
         "Share the width and full loop length, the machine model and the material you sand. We can check the backing, joint and dimensions for your application.",
     ),
     (
-        "Is every grit in the listed range in stock?",
+        "Which grits are in stock?",
         "The ranges describe product applications. Ask us to confirm the exact grade, dimensions, price and current availability before ordering.",
     ),
     (
-        "What if I don’t know which abrasive to buy?",
+        "How do I choose an abrasive?",
         "Tell us what you are sanding, what you need to remove and the finish you want. If you have an old sheet or belt, attach a photo of the printed backing when you send your WhatsApp message.",
     ),
 ]
@@ -460,10 +539,16 @@ page(
     "Buy waterproof sandpaper, emery rolls, sanding belts, Velcro discs and industrial abrasives from Mahajan Traders. Established in 1981. Pan-India supply.",
     fragment("home").format(
         showcase=showcase(),
+        next=symbol("next"),
+        search=symbol("search"),
+        shop=symbol("shop"),
+        tax=symbol("gst"),
+        msme=symbol("msme"),
+        truck=symbol("truck"),
         gst=biz["gst"],
         udyam=biz["udyam"],
         directory=directory(),
-        download=download,
+        download=pdf_link(),
         finder=finder(),
         jobs=workshop(),
         industries=links(industries),
@@ -471,7 +556,7 @@ page(
         belt_url=path(by_slug["sanding-belts"]),
         roll_url=path(by_slug["abrasive-cloth-rolls"]),
         quoteform=quotation(buyer=True),
-        faq=faq(home_faq),
+        faq=faq(home_faq, grouped=True),
     ),
 )
 page(
