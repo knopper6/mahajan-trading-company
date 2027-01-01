@@ -17,6 +17,8 @@ Supplying all types of sandpaper—daily-use sheets, emery cloth, waterproof wet
 
 *(Note: Sensitive financial/personal document fields such as bank account details, IFSC, standalone PAN, turnover, and ID photos are intentionally excluded from this public repository.)*
 
+- **Logo & favicon assets:** `assets/logo-mahajan-traders.webp` / `.png` (light header), `assets/logo-mahajan-traders-footer.webp` (dark footer knockout), `favicon.png`, and `assets/favicon-192.png`
+
 ## Site Pages
 
 - `index.html` — Homepage, heritage story (Est. 1981), GST/Udyam credentials, catalog overview, specialty lines, regional dispatch & quick WhatsApp/email inquiry builder
