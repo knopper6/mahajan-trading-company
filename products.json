@@ -1,0 +1,545 @@
+[
+  {
+    "anchor": "waterproof-sheets",
+    "slug": "waterproof-sandpaper",
+    "name": "Waterproof Wet & Dry Sandpaper",
+    "description": "Resin-bonded silicon carbide sheets with latex or kraft backing for wet sanding, primer levelling, automotive clearcoat and headlight restoration.",
+    "image": "h",
+    "items": [
+      {
+        "name": "Waterproof Sheet",
+        "use": "General surface preparation",
+        "grain": "Silicon Carbide",
+        "backing": "Latex / Kraft",
+        "mode": "Wet & Dry",
+        "grade": "P60-P5000",
+        "note": "For primer, paint and fine finishing. Confirm the grade for your surface.",
+        "app": "",
+        "limits": [
+          60,
+          5000
+        ],
+        "grades": []
+      },
+      {
+        "name": "Wet/Dry Sheet",
+        "use": "Licensed Firearm Care - Bluing & metal prep",
+        "grain": "Silicon Carbide",
+        "backing": "Waterproof Latex Paper",
+        "mode": "Wet & Dry",
+        "grade": "P220-P2000",
+        "note": "Uniform satin or high-lustre steel surface prep prior to hot/cold bluing; rust cleanup with light oil.",
+        "app": "firearm",
+        "limits": [
+          220,
+          2000
+        ],
+        "grades": []
+      },
+      {
+        "name": "Ultra-Fine Wet Sheet",
+        "use": "Car Paint - Clearcoat & headlight restoration",
+        "grain": "Silicon Carbide",
+        "backing": "Waterproof Latex Paper",
+        "mode": "Wet",
+        "grade": "P800-P5000",
+        "note": "Removing orange peel, paint runs, dust nibs, and yellowed headlamp haze before compounding.",
+        "app": "auto",
+        "limits": [
+          800,
+          5000
+        ],
+        "grades": []
+      }
+    ]
+  },
+  {
+    "anchor": "emery-cloth",
+    "slug": "emery-cloth-rolls",
+    "name": "Emery Cloth Sheets & Rolls",
+    "description": "Flexible cotton and poly-cotton backed emery cloth (P36 to P600) that resists tearing around sharp steel edges, barrels, pipes, fasteners, and rust-heavy workshop repairs.",
+    "image": "r",
+    "items": [
+      {
+        "name": "Emery Cloth Roll",
+        "use": "Metal Working - Lathe, rust & general deburr",
+        "grain": "Aluminium Oxide",
+        "backing": "X-wt. / J-wt. Cotton",
+        "mode": "Dry / Oil",
+        "grade": "P36-P600",
+        "note": "Shop-floor tear rolls (25-150 mm) for shaft polishing, tool rooms, and MS fabrication.",
+        "app": "metal",
+        "limits": [
+          36,
+          600
+        ],
+        "grades": []
+      }
+    ]
+  },
+  {
+    "anchor": "rolls",
+    "slug": "abrasive-cloth-rolls",
+    "name": "Coated Abrasive Cloth Rolls",
+    "description": "Widths from 25 mm to 1350 mm in grit range P24 to P600 across Aluminium Oxide, Silicon Carbide, and Zirconia Alumina grains for lathe polishing, hand tearing, drum wrap, or conversion.",
+    "image": "r",
+    "items": [
+      {
+        "name": "J-wt. Cloth Strip",
+        "use": "Licensed Firearm Care - Curved steel & brass",
+        "grain": "Aluminium Oxide",
+        "backing": "Flexible J-wt. Cotton/Poly",
+        "mode": "Dry / Oil",
+        "grade": "P180-P800",
+        "note": "Tear-to-width flexible strips for rounded trigger guards, buttplates, and contoured hardware.",
+        "app": "firearm",
+        "limits": [
+          180,
+          800
+        ],
+        "grades": []
+      },
+      {
+        "name": "Economy Hand Roll",
+        "use": "Daily Use - Hardware shops & workshops",
+        "grain": "Aluminium Oxide",
+        "backing": "Open-Coat Cotton Cloth",
+        "mode": "Dry",
+        "grade": "P60-P120",
+        "note": "Value rolls for general hand sanding, tool-room cleanup, and retail counter resale.",
+        "app": "hand",
+        "limits": [
+          60,
+          120
+        ],
+        "grades": []
+      },
+      {
+        "name": "Coated Cloth Roll",
+        "use": "Conversion and drum wrap",
+        "grain": "Aluminium Oxide / Silicon Carbide / Zirconia Alumina",
+        "backing": "Cloth",
+        "mode": "Confirm mode",
+        "grade": "P24-P600",
+        "note": "Confirm grain and width for the chosen grit.",
+        "app": "",
+        "limits": [
+          24,
+          600
+        ],
+        "grades": []
+      }
+    ]
+  },
+  {
+    "anchor": "narrow-belts",
+    "slug": "sanding-belts",
+    "name": "Narrow, Wide & Waterproof Sanding Belts",
+    "description": "Custom-length narrow belts, wide belts up to 1350 mm, and waterproof wet-grinding belts with lap, butt, or Mylar tape joints for metal fabrication, woodworking, plywood, MDF, laminates, and glass edging.",
+    "image": "a",
+    "items": [
+      {
+        "name": "Zirconia Cloth Belt",
+        "use": "Metal Working - Heavy stock removal",
+        "grain": "Zirconia Alumina",
+        "backing": "Heavy Y-wt. Poly-Cotton",
+        "mode": "Dry / Wet",
+        "grade": "P24-P120",
+        "note": "Self-sharpening cut rate for hand tools, alloy castings, weld seams, and steel forgings.",
+        "app": "metal",
+        "limits": [
+          24,
+          120
+        ],
+        "grades": []
+      },
+      {
+        "name": "Wide Sanding Belt",
+        "use": "Wood Working - Plywood, MDF & calibration",
+        "grain": "Aluminium Oxide",
+        "backing": "Heavy Y-wt. / X-wt. PC",
+        "mode": "Dry",
+        "grade": "P24-P400",
+        "note": "Long-life belts up to 1350 mm wide for calibrating boards, doors, and hardwood panels.",
+        "app": "wood",
+        "limits": [
+          24,
+          400
+        ],
+        "grades": []
+      },
+      {
+        "name": "Laminate Wide Belt",
+        "use": "Wood Working - Laminates & particle board",
+        "grain": "Silicon Carbide",
+        "backing": "Y-wt. PC / Polyester",
+        "mode": "Dry",
+        "grade": "P36-P400",
+        "note": "Sharp SiC grain gives flat, scratch-consistent sanding on decorative laminates and MDF faces.",
+        "app": "wood",
+        "limits": [
+          36,
+          400
+        ],
+        "grades": []
+      },
+      {
+        "name": "Flexible Profile Belt",
+        "use": "SS & Bath Fittings - Curved profile deburr",
+        "grain": "Aluminium Oxide",
+        "backing": "Flexible J-wt. Poly/Cotton",
+        "mode": "Dry",
+        "grade": "P60-P800",
+        "note": "Conforms cleanly to curved brass faucets, handles, and contoured sanitaryware castings.",
+        "app": "bathroom",
+        "limits": [
+          60,
+          800
+        ],
+        "grades": []
+      },
+      {
+        "name": "Waterproof SiC Belt",
+        "use": "Glass & Stone - Wet edge polishing",
+        "grain": "Silicon Carbide",
+        "backing": "Waterproof Polyester/PC",
+        "mode": "Wet",
+        "grade": "P24-P600",
+        "note": "Designed for wet seaming and smooth edge beveling of toughened glass, marble, and granite.",
+        "app": "glass",
+        "limits": [
+          24,
+          600
+        ],
+        "grades": []
+      },
+      {
+        "name": "Leather Grinding Belt",
+        "use": "Leather & Tanneries - Hide & sole buffing",
+        "grain": "Silicon Carbide",
+        "backing": "X-wt. / Y-wt. Cloth",
+        "mode": "Dry",
+        "grade": "P24-P400",
+        "note": "Available in narrow and wide belts for sole shaping, suede nap, and tannery buffing.",
+        "app": "leather",
+        "limits": [
+          24,
+          400
+        ],
+        "grades": []
+      }
+    ]
+  },
+  {
+    "anchor": "velcro-discs",
+    "slug": "velcro-sanding-discs",
+    "name": "Hook & Loop (Velcro) & PSA Discs",
+    "description": "5\", 6\" & 8\" dual-action orbital sander discs (plain, 6-hole, 8-hole, and 15-hole dust extraction) in film, paper, and stearated anti-clog coatings for auto body shops, detailing, and furniture finishing.",
+    "image": "d",
+    "items": [
+      {
+        "name": "Velcro DA Disc",
+        "use": "Car Paint - Putty, primer & feather-edging",
+        "grain": "Aluminium Oxide",
+        "backing": "Hook & Loop Film/Paper",
+        "mode": "Dry",
+        "grade": "P40-P800",
+        "note": "5\"/6\" multi-hole dust-extraction discs with anti-clog coating for body filler and primer sanding.",
+        "app": "auto",
+        "limits": [
+          40,
+          800
+        ],
+        "grades": []
+      }
+    ]
+  },
+  {
+    "anchor": "flap-wheels",
+    "slug": "flap-wheels",
+    "name": "Flap Wheels & Spindle Flap Wheels",
+    "description": "Radial aluminium-oxide flap wheels (6\" to 14\" bench sizes and 1\" to 3\" shaft-mounted spindle wheels) in grits 40 to 1000 for deburring, weld finishing, SS pipes, utensils, and contoured metal.",
+    "image": "c",
+    "items": [
+      {
+        "name": "Radial Flap Wheel",
+        "use": "SS & Bath Fittings - Satin & weld polish",
+        "grain": "Aluminium Oxide",
+        "backing": "Resin-Anchored Flaps",
+        "mode": "Dry",
+        "grade": "P60-P1000",
+        "note": "6\"-14\" wheels for SS pipes, utensils, containers, faucets, and dairy/pharma equipment.",
+        "app": "bathroom",
+        "limits": [
+          60,
+          1000
+        ],
+        "grades": []
+      },
+      {
+        "name": "Flap Wheel",
+        "use": "Deburring",
+        "grain": "Aluminium Oxide",
+        "backing": "Radial flaps",
+        "mode": "Confirm mode",
+        "grade": "P40-P1000",
+        "note": "Specify bench or spindle mounting.",
+        "app": "metal",
+        "limits": [
+          40,
+          1000
+        ],
+        "grades": []
+      }
+    ]
+  },
+  {
+    "anchor": "flap-discs",
+    "slug": "flap-discs",
+    "name": "Flap Discs (Type 27 & Type 29)",
+    "description": "4\", 4.5\", 5\" & 7\" glass-fibre backed angle-grinder flap discs in Aluminium Oxide, Zirconia, and Ceramic (grits 36 to 120) for fast weld seam blending, rust removal, and paint stripping.",
+    "image": "c",
+    "items": [
+      {
+        "name": "Flap Disc (T27 / T29)",
+        "use": "Metal Working - Weld blending & chamfering",
+        "grain": "Zirconia Alumina",
+        "backing": "Fibreglass Hub",
+        "mode": "Dry",
+        "grade": "P36-P120",
+        "note": "One-step grinding and finishing for angle grinders across MS, SS, and cast iron.",
+        "app": "metal",
+        "limits": [
+          36,
+          120
+        ],
+        "grades": []
+      }
+    ]
+  },
+  {
+    "anchor": "fibre-discs",
+    "slug": "resin-fibre-discs",
+    "name": "Resin Fibre Discs",
+    "description": "4\", 5\" & 7\" heavy-duty vulcanized fibre discs in Aluminium Oxide, Zirconia, and Ceramic (grits 16 to 120) built for aggressive stock removal, castings, alloy steel, and beveling.",
+    "image": "c",
+    "items": [
+      {
+        "name": "Ceramic Fibre Disc",
+        "use": "Metal Working - Hard alloy & SS grinding",
+        "grain": "Ceramic Alumina",
+        "backing": "Vulcanized Fibre",
+        "mode": "Dry",
+        "grade": "P24-P120",
+        "note": "Cooler high-pressure grinding on stainless steel, hardened tool steels, and heavy fabrication.",
+        "app": "metal",
+        "limits": [
+          24,
+          120
+        ],
+        "grades": []
+      },
+      {
+        "name": "Resin Fibre Disc",
+        "use": "Castings and bevels",
+        "grain": "Aluminium Oxide / Zirconia / Ceramic",
+        "backing": "Vulcanized Fibre",
+        "mode": "Confirm mode",
+        "grade": "P16-P120",
+        "note": "Confirm diameter and grain.",
+        "app": "metal",
+        "limits": [
+          16,
+          120
+        ],
+        "grades": []
+      }
+    ]
+  },
+  {
+    "anchor": "discs-sheets",
+    "slug": "wood-wall-sandpaper",
+    "name": "Plain Cloth Discs & Wood/Wall Sheets",
+    "description": "Plain cloth discs (4\" to 14\", with or without centre hole) plus everyday dry wood, wall-putty, garnet, and anti-loading sandpaper sheets for carpentry, painting, and hardware counters.",
+    "image": "d",
+    "items": [
+      {
+        "name": "Wood Finishing Sheet",
+        "use": "Licensed Firearm Care - Walnut stock refinishing",
+        "grain": "Aluminium Oxide",
+        "backing": "Semi-Open Paper / Cloth",
+        "mode": "Dry / Oil",
+        "grade": "P150-P600",
+        "note": "Stripping old varnish and smoothing walnut or hardwood sporting stocks cleanly along the grain.",
+        "app": "firearm",
+        "limits": [
+          150,
+          600
+        ],
+        "grades": []
+      },
+      {
+        "name": "Stearated Wood Paper",
+        "use": "Wood Working - Sealer, lacquer & furniture",
+        "grain": "Aluminium Oxide",
+        "backing": "Anti-Clog Open Paper",
+        "mode": "Dry",
+        "grade": "P80-P600",
+        "note": "Anti-loading coating prevents resin gum-up between PU, melamine, and varnish coats.",
+        "app": "wood",
+        "limits": [
+          80,
+          600
+        ],
+        "grades": []
+      },
+      {
+        "name": "Plain Disc / Sheet",
+        "use": "Daily Use - Carpentry, doors & furniture",
+        "grain": "Aluminium Oxide",
+        "backing": "Cotton Cloth / Paper",
+        "mode": "Dry",
+        "grade": "P40-P400",
+        "note": "Everyday sheets and 4\"-14\" plain discs for doors, window frames, grills, and home DIY.",
+        "app": "hand",
+        "limits": [
+          40,
+          400
+        ],
+        "grades": []
+      },
+      {
+        "name": "Wall Putty Sheet",
+        "use": "Daily Use - Wall painting & POP smoothing",
+        "grain": "Silicon Carbide",
+        "backing": "Anti-Clog Kraft/Screen",
+        "mode": "Dry",
+        "grade": "P120-P320",
+        "note": "Smooths plaster, wall putty, and primer dust before interior or exterior emulsion paint.",
+        "app": "hand",
+        "limits": [
+          120,
+          320
+        ],
+        "grades": []
+      }
+    ]
+  },
+  {
+    "anchor": "sleeves",
+    "slug": "sanding-sleeves",
+    "name": "Sanding Sleeves, Conical & Spiral Bands",
+    "description": "Cylindrical sleeves, tapered conical sleeves, and spiral abrasive bands sized for expandable rubber-wheel grinders and die grinders, ideal for curved metalwork, weld seams, and inner bore cleanup.",
+    "image": "a",
+    "items": [
+      {
+        "name": "Conical Sleeve / Band",
+        "use": "Metal Working - Internal bore & curve grind",
+        "grain": "Aluminium Oxide",
+        "backing": "Heavy Cloth Sleeve",
+        "mode": "Dry",
+        "grade": "P36-P220",
+        "note": "Fits expandable rubber drums and die grinders for internal welds, slots, and rod industries.",
+        "app": "metal",
+        "limits": [
+          36,
+          220
+        ],
+        "grades": []
+      }
+    ]
+  },
+  {
+    "anchor": "non-woven",
+    "slug": "non-woven-abrasives",
+    "name": "Non-Woven Scuff Pads & Conditioning Discs",
+    "description": "Three-dimensional nylon abrasive hand pads, rolls, and quick-change surface conditioning discs (coarse to ultra-fine) for satin stainless steel finish, paint scuffing prior to clearcoat, and gentle metal cleanup.",
+    "image": "c",
+    "items": [
+      {
+        "name": "Scuff Pad Roll",
+        "use": "Car Paint - Pre-paint panel scuffing",
+        "grain": "Non-Woven",
+        "backing": "3D Nylon Web",
+        "mode": "Dry / Wet",
+        "grade": "Maroon-Grey",
+        "note": "Uniformly scuffs door jambs, bumpers, and recessed edges for reliable primer and basecoat adhesion.",
+        "app": "auto",
+        "limits": [],
+        "grades": []
+      },
+      {
+        "name": "Conditioning Wheel",
+        "use": "SS & Bath Fittings - Hairline satin blend",
+        "grain": "Non-Woven",
+        "backing": "Fibre / Web Disc & Wheel",
+        "mode": "Dry",
+        "grade": "Coarse-V.Fine",
+        "note": "Removes light discolouration and produces consistent brushed stainless steel grain.",
+        "app": "bathroom",
+        "limits": [],
+        "grades": []
+      }
+    ]
+  },
+  {
+    "anchor": "sponges-steel-wool",
+    "slug": "sanding-sponges",
+    "name": "Sanding Sponges, Film & Mesh",
+    "description": "1/2/4-sided foam sanding pads, blocks & backup/interface pads (Ø75-150 mm), dust-free PA mesh/net discs, tear-proof PET film discs, lapping films (P1500-P5000).",
+    "image": "h",
+    "items": [
+      {
+        "name": "Foam Sanding Sponge",
+        "use": "Car Paint - Curved panels & bumper lips",
+        "grain": "Silicon Carbide",
+        "backing": "Flexible Foam Pad",
+        "mode": "Wet & Dry",
+        "grade": "P180-P3000",
+        "note": "Distributes finger pressure evenly so contoured clearcoat edges are not sanded through.",
+        "app": "auto",
+        "limits": [
+          180,
+          3000
+        ],
+        "grades": []
+      },
+      {
+        "name": "Lapping Film",
+        "use": "Precision finishing",
+        "grain": "Confirm mineral",
+        "backing": "Film",
+        "mode": "Confirm mode",
+        "grade": "P1500-P5000",
+        "note": "Specify film dimensions and finish.",
+        "app": "",
+        "limits": [
+          1500,
+          5000
+        ],
+        "grades": []
+      }
+    ]
+  },
+  {
+    "anchor": "steel-wool",
+    "slug": "steel-wool",
+    "name": "Steel Wool",
+    "description": "Fine metal fibre for gentle rust removal and oil rubbing. Ask for the wool grade by number, from 0000 to #3, separately from coated abrasive P-grits.",
+    "image": "d",
+    "items": [
+      {
+        "name": "0000 Steel Wool",
+        "use": "Licensed Firearm Care - Gentle rust & oil rub",
+        "grain": "Steel Wool",
+        "backing": "Fine Metal Fibre",
+        "mode": "Oil / Dry",
+        "grade": "0000-#1",
+        "note": "Knock-back surface rust with oil and buff final stock oil coats to a smooth hand-rubbed satin sheen.",
+        "app": "firearm",
+        "limits": [],
+        "grades": []
+      }
+    ]
+  }
+]

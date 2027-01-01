@@ -1,0 +1,118 @@
+import json
+import os
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+from lxml import etree, html
+from playwright.sync_api import sync_playwright
+
+root = Path("dist")
+docs = {
+    "/"
+    + str(f.relative_to(root).with_suffix("")).removesuffix("index"): html.fromstring(
+        f.read_text()
+    )
+    for f in root.rglob("*.html")
+}
+urls = {
+    urlsplit(s).path
+    for s in etree.parse("dist/sitemap.xml").xpath('//*[local-name()="loc"]/text()')
+}
+assert urls == docs.keys() - {"/404"}
+assert "https://mahajansandpaper.com/sitemap.xml" in Path("dist/robots.txt").read_text()
+for attr in ["//title/text()", '//meta[@name="description"]/@content']:
+    assert len({d.xpath(attr)[0] for d in docs.values()}) == len(docs)
+for route, d in docs.items():
+    assert len(d.xpath("//h1")) == 1
+    assert d.xpath('//link[@rel="canonical"]/@href') == [
+        "https://mahajansandpaper.com" + route
+    ]
+    assert json.loads(d.xpath('//script[@type="application/ld+json"]/text()')[0])[
+        "@graph"
+    ]
+    for s in d.xpath("//a/@href|//img/@src|//link/@href|//script/@src"):
+        u = urlsplit(s)
+        if u.scheme:
+            if u.scheme == "tel":
+                assert s == "tel:+919711007729"
+            if u.scheme == "mailto":
+                assert u.path == "bhavika1tb@gmail.com"
+            if u.hostname == "wa.me":
+                assert u.path == "/919711007729"
+            continue
+        target = u.path or route
+        assert target in docs or (root / target.lstrip("/")).is_file(), (route, s)
+        if u.fragment:
+            assert docs[target].xpath("//*[@id=$id]", id=u.fragment), (route, s)
+print("HTML and sitemap checks passed", len(urls))
+base = "http://127.0.0.1:8091"
+with sync_playwright() as w:
+    b = w.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox"])
+    p = b.new_page()
+    errors = []
+    p.on("pageerror", lambda error: errors.append(str(error)))
+    p.on(
+        "console", lambda msg: errors.append(msg.text) if msg.type == "error" else None
+    )
+    for route in sorted(urls):
+        assert p.goto(base + route).status == 200
+        for width in [320, 375, 390, 430, 768, 1024, 1280, 1440]:
+            p.set_viewport_size({"width": width, "height": 850})
+            overflow = p.evaluate("document.documentElement.scrollWidth-innerWidth")
+            if overflow:
+                errors.append((route, width, overflow))
+        if route in [
+            "/",
+            "/catalog",
+            "/contact",
+            "/products/waterproof-sandpaper",
+            "/punjab",
+            "/grit-guide",
+            "/automotive-paint-sandpaper",
+        ]:
+            p.add_script_tag(path=os.getenv("AXE", "node_modules/axe-core/axe.min.js"))
+            for size in [390, 1440]:
+                p.set_viewport_size({"width": size, "height": 850})
+                violations = p.evaluate(
+                    "async()=> (await axe.run()).violations.map(v=>[v.id,v.nodes.length,v.nodes[0].target])"
+                )
+                print(route, size, violations)
+                if violations:
+                    errors.append((route, size, violations))
+    print("layout, console, accessibility", errors)
+    p.goto(base + "/catalog")
+    p.wait_for_selector("#count")
+    p.fill("[name=q]", "waterproof 1200 grit")
+    assert p.locator("tbody tr[data-group]:visible").count() == 3
+    p.select_option("[name=app]", "auto")
+    p.reload()
+    p.wait_for_selector("#count")
+    assert p.locator("tbody tr[data-group]:visible").count() == 1
+    p.fill("[name=q]", "zzzz")
+    assert p.is_visible("#empty")
+    p.click("button[type=reset]")
+    p.wait_for_selector("#empty", state="hidden")
+    assert p.locator("tbody tr[data-group]:visible").count() == 29
+    p.set_viewport_size({"width": 320, "height": 700})
+    p.focus("#toggle")
+    p.keyboard.press("Enter")
+    p.focus("summary")
+    p.keyboard.press("Enter")
+    p.keyboard.press("Tab")
+    p.keyboard.press("Enter")
+    p.wait_for_load_state()
+    p.goto(base + "/contact?category=waterproof-sandpaper")
+    p.evaluate("window.open=url=>window.draft=url")
+    p.fill("[name=Mobile]", "123")
+    assert not p.evaluate('document.querySelector("#quote").checkValidity()')
+    p.fill("[name=Mobile]", "")
+    p.fill("[name=Requirements]", "A & B + 50%")
+    p.click("#quote button")
+    draft = urlsplit(p.evaluate("window.draft"))
+    assert (
+        draft.hostname == "wa.me" and "A & B + 50%" in parse_qs(draft.query)["text"][0]
+    )
+    missing = p.request.get(base + "/missing-page")
+    assert missing.status == 404 and "Page not found" in missing.text()
+    print("Browser flow checks passed")
+    assert not errors, errors
