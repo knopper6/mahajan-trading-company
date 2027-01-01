@@ -19,29 +19,43 @@ Supplying all types of sandpaper-daily-use sheets, emery cloth, waterproof wet/d
 
 - **Logo & favicon assets:** `assets/logo-mahajan-traders.webp` / `.png` (light header), `assets/logo-mahajan-traders-footer.webp` (dark footer knockout), `favicon.png`, and `assets/favicon-192.png`
 
-## Site Pages
+## Site and build
 
-- `index.html` - Homepage, heritage story (Est. 1981), GST/Udyam credentials, catalog overview, specialty lines, regional dispatch & quick WhatsApp/email inquiry builder
-- `catalog.html` - 12 core sandpaper & abrasive product types plus searchable 24-row industry-standard application chart
-- `firearm-care-sandpaper.html` - Licensed firearm stock & metal bluing surface prep grit schedule
-- `automotive-paint-sandpaper.html` - Car paint & body-shop refinishing grit guide
-- `daily-use-sandpaper.html` - Everyday household, furniture, door & metal sanding guide
-- `jammu-kashmir.html` - Regional supply page (Srinagar, Jammu, Anantnag, Baramulla & J&K districts)
-- `punjab.html` - Regional supply page (Ludhiana, Amritsar, Jalandhar, Patiala, Bathinda & Punjab hubs)
-- `contact.html` - Full registered address, proprietor/registration credentials, Google Maps link, all-India coverage & quick inquiry builder
-- `404.html` - Custom fallback page
+Cloudflare Pages can continue serving the committed root without a build command. The Python generator runs at authoring time. Pages are plain HTML, CSS and native JS modules. Do not edit generated HTML directly.
 
-## Cloudflare Pages Deployment & Git Sync
+- Edit business.json for contact information and products.json for the 13 groups and 29 format/application records. The original 24 application rows remain. The five additional records express ranges already published in the group descriptions. Limits are inclusive. Use grades for an explicit list when verified. Neither field represents stock.
+- Edit content/*.inc for specialist guides, region pages and technical charts. Edit build.py for templates, navigation, structured data and metadata, catalogue.py for the PDF and app.mjs, search.mjs and styles.css for browser behaviour.
+- The root keeps clean URLs, old catalogue fragments and all redirects from _redirects. The custom 404 relies on Cloudflare Pages' 404.html handling. In a fresh checkout use Python 3.12 and Node 24.
 
-1. Open the Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Authorize the GitHub App for `knopper6` and select repository `knopper6/mahajan-trading-company`.
-3. Build settings (pure static site - no build step required):
-   - **Production branch:** `main`
-   - **Build command:** *(leave blank)*
-   - **Build output directory:** *(leave blank / `/`)*
+```sh
+python -m pip install -r requirements.txt
+python build.py --sync-root
+node search.test.mjs
+python serve.py dist
+```
 
-*Reserved project subdomain on Cloudflare:* `mahajan-trading-company.pages.dev`
+Open http://127.0.0.1:8091/. For a deployment with environment-specific settings, use only `python build.py` and publish dist after installing requirements. This avoids committing environment-specific IDs. Use a clean workspace to avoid stale routes. The generated PDF is reproducible with identical libraries.
 
-## Coverage Note
+For QA in a second terminal with Chromium at /usr/bin/chromium, run
 
-All product listings reflect standard industry abrasive formats supplied by Mahajan Traders for lawful cosmetic, restoration, automotive, household, and industrial finishing.
+```sh
+python -m pip install playwright lxml ruff
+npm install --no-save --no-package-lock axe-core@4.14.1 typescript@5
+python qa.py
+ruff check --select E4,E7,E9,F,I *.py
+npx tsc --allowJs --checkJs --noEmit --target es2022 --module nodenext app.mjs search.mjs analytics.d.ts
+```
+
+## Deployment and rollback
+
+1. Check the draft PR and its preview. Verify product information, local coverage, contact links, GST and Udyam details. Existing images illustrate families. Confirm ranges, sizes and stock with the supplier. Never treat a search hit as a promise of supply.
+2. Keep production on main. Record the current deployment ID. After approval merge the reviewed PR into main using normal GitHub controls. Cloudflare Pages can deploy the root as before. For build-time configuration test the dist workflow in preview before switching production. Preserve _headers and _redirects in either workflow.
+3. In Cloudflare verify the custom domain, TLS and Always Use HTTPS. Configure a permanent host redirect for www and the production pages.dev host to https://mahajansandpaper.com with the original path and query. Exclude preview hosts. Check /products, /catalog#spec-sheet, direct product refresh, the PDF, contact drafts, sitemap and a nonexistent route with HTTP 404. Purge stale HTML and script caches.
+4. For rollback select the recorded successful production deployment in Cloudflare Pages and roll back. Restore previous build settings if changed. Revert the merge through a new reviewed PR and verify the same URLs. Do not rewrite history.
+
+## Search Console and analytics
+
+1. In Google Search Console add the Domain property mahajansandpaper.com. Copy Google's TXT value to the root DNS record, verify it and retain the record. Alternatively use the HTTPS URL-prefix property and set GSC_TOKEN to the HTML verification content value before the dist build. Verify after release.
+2. Submit https://mahajansandpaper.com/sitemap.xml. Inspect the home, catalogue, regional and product pages. Check selected canonical, indexing and rich results. Compare clicks and impressions by query and page. No offers, ratings or review markup is supplied. Product enhancements may be ineligible. FAQ content is visible without restricted FAQ rich-result markup.
+3. GA4 is off by default. Review consent requirements and implement consent controls where required before activation. Disable automatic enhanced form, site-search, outbound and download tracking to avoid URL data and duplicate counts. Set GA4_ID to a public G- measurement ID in the dist build environment. Keep credentials out of the repository. Verify events in DebugView using synthetic enquiries.
+4. whatsapp_click, phone_click, email_click, quote_request, product_view, catalogue_download, product_search, zero_search_results and filter_usage measure intent. Drafts are handed to external apps. The site does not store enquiries or confirm sending. Never enter personal details in shareable catalogue searches. For confirmed leads, plan an authenticated CRM integration with a server-side endpoint, validation, abuse controls, consent, retention limits and access controls.
