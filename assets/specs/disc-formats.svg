@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-label="Standard sanding disc diameters and delta triangle hole patterns">
+  <title>Standard Sanding Disc &amp; Delta Formats</title>
+  <rect width="960" height="400" fill="#FAF7F2" stroke="#C7BEB0" stroke-width="1"/>
+  <!-- Header bar -->
+  <rect x="0" y="0" width="960" height="36" fill="#201A16"/>
+  <text x="20" y="23" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600" letter-spacing="1.2" fill="#F5F1EA">STANDARD DISC &amp; DELTA FORMATS · HOLE PATTERNS (MM)</text>
+  <text x="940" y="23" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#D5CCC0">MAHAJAN TRADERS</text>
+
+  <!-- Row 1: Ø75, Ø90, Ø115, Ø125 (5in), Ø150 (6in) -->
+  <!-- Ø75 No holes -->
+  <g transform="translate(88,122)">
+    <circle r="34" fill="#EFEAE1" stroke="#201A16" stroke-width="2"/>
+    <text y="58" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="13" font-weight="700" fill="#201A16">Ø 75 mm (3")</text>
+    <text y="74" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#5D544C">No holes</text>
+  </g>
+
+  <!-- Ø90 6-hole -->
+  <g transform="translate(228,122)">
+    <circle r="39" fill="#EFEAE1" stroke="#201A16" stroke-width="2"/>
+    <g fill="#201A16">
+      <circle cx="0" cy="-21" r="4"/>
+      <circle cx="18.2" cy="-10.5" r="4"/>
+      <circle cx="18.2" cy="10.5" r="4"/>
+      <circle cx="0" cy="21" r="4"/>
+      <circle cx="-18.2" cy="10.5" r="4"/>
+      <circle cx="-18.2" cy="-10.5" r="4"/>
+    </g>
+    <text y="60" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="13" font-weight="700" fill="#201A16">Ø 90 mm</text>
+    <text y="76" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#5D544C">0 · 6 holes</text>
+  </g>
+
+  <!-- Ø115 8-hole -->
+  <g transform="translate(382,122)">
+    <circle r="45" fill="#EFEAE1" stroke="#201A16" stroke-width="2"/>
+    <g fill="#201A16">
+      <circle cx="0" cy="-25" r="4"/>
+      <circle cx="17.7" cy="-17.7" r="4"/>
+      <circle cx="25" cy="0" r="4"/>
+      <circle cx="17.7" cy="17.7" r="4"/>
+      <circle cx="0" cy="25" r="4"/>
+      <circle cx="-17.7" cy="17.7" r="4"/>
+      <circle cx="-25" cy="0" r="4"/>
+      <circle cx="-17.7" cy="-17.7" r="4"/>
+    </g>
+    <text y="66" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="13" font-weight="700" fill="#201A16">Ø 115 mm (4.5")</text>
+    <text y="82" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#5D544C">0 · 8 holes</text>
+  </g>
+
+  <!-- Ø125 (5") 8-hole -->
+  <g transform="translate(560,122)">
+    <circle r="50" fill="#EFEAE1" stroke="#9A2D18" stroke-width="2.2"/>
+    <g fill="#201A16">
+      <circle cx="0" cy="-28" r="4.2"/>
+      <circle cx="19.8" cy="-19.8" r="4.2"/>
+      <circle cx="28" cy="0" r="4.2"/>
+      <circle cx="19.8" cy="19.8" r="4.2"/>
+      <circle cx="0" cy="28" r="4.2"/>
+      <circle cx="-19.8" cy="19.8" r="4.2"/>
+      <circle cx="-28" cy="0" r="4.2"/>
+      <circle cx="-19.8" cy="-19.8" r="4.2"/>
+    </g>
+    <text y="70" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="13" font-weight="700" fill="#9A2D18">Ø 125 mm (5")</text>
+    <text y="86" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#5D544C">0 · 5 · 8 · 9 holes</text>
+  </g>
+
+  <!-- Ø150 (6") 15-hole -->
+  <g transform="translate(780,122)">
+    <circle r="58" fill="#EFEAE1" stroke="#9A2D18" stroke-width="2.2"/>
+    <g fill="#201A16">
+      <!-- center -->
+      <circle cx="0" cy="0" r="4.2"/>
+      <!-- inner 6 -->
+      <circle cx="0" cy="-21" r="3.4"/>
+      <circle cx="18.2" cy="-10.5" r="3.4"/>
+      <circle cx="18.2" cy="10.5" r="3.4"/>
+      <circle cx="0" cy="21" r="3.4"/>
+      <circle cx="-18.2" cy="10.5" r="3.4"/>
+      <circle cx="-18.2" cy="-10.5" r="3.4"/>
+      <!-- outer 8 -->
+      <circle cx="0" cy="-40" r="3.6"/>
+      <circle cx="28.3" cy="-28.3" r="3.6"/>
+      <circle cx="40" cy="0" r="3.6"/>
+      <circle cx="28.3" cy="28.3" r="3.6"/>
+      <circle cx="0" cy="40" r="3.6"/>
+      <circle cx="-28.3" cy="28.3" r="3.6"/>
+      <circle cx="-40" cy="0" r="3.6"/>
+      <circle cx="-28.3" cy="-28.3" r="3.6"/>
+    </g>
+    <text y="78" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="13" font-weight="700" fill="#9A2D18">Ø 150 mm (6")</text>
+    <text y="94" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#5D544C">0 · 6 · 7 · 9 · 15 · 21 · Multi</text>
+  </g>
+
+  <!-- Divider -->
+  <line x1="28" y1="238" x2="932" y2="238" stroke="#CFC7BA" stroke-width="1"/>
+
+  <!-- Row 2: Ø180, Ø200, Ø225, Multi-hole 150, Delta 90 & Delta 140 -->
+  <!-- Ø180 -->
+  <g transform="translate(104,310)">
+    <circle r="44" fill="#EFEAE1" stroke="#201A16" stroke-width="2"/>
+    <g fill="#201A16">
+      <circle cx="0" cy="-26" r="3.6"/><circle cx="18.4" cy="-18.4" r="3.6"/>
+      <circle cx="26" cy="0" r="3.6"/><circle cx="18.4" cy="18.4" r="3.6"/>
+      <circle cx="0" cy="26" r="3.6"/><circle cx="-18.4" cy="18.4" r="3.6"/>
+      <circle cx="-26" cy="0" r="3.6"/><circle cx="-18.4" cy="-18.4" r="3.6"/>
+    </g>
+    <text y="62" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="700" fill="#201A16">Ø 180 mm (7")</text>
+    <text y="77" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#5D544C">0 · 8 holes</text>
+  </g>
+
+  <!-- Ø200 -->
+  <g transform="translate(260,310)">
+    <circle r="46" fill="#EFEAE1" stroke="#201A16" stroke-width="2"/>
+    <g fill="#201A16">
+      <circle cx="0" cy="-28" r="3.6"/><circle cx="19.8" cy="-19.8" r="3.6"/>
+      <circle cx="28" cy="0" r="3.6"/><circle cx="19.8" cy="19.8" r="3.6"/>
+      <circle cx="0" cy="28" r="3.6"/><circle cx="-19.8" cy="19.8" r="3.6"/>
+      <circle cx="-28" cy="0" r="3.6"/><circle cx="-19.8" cy="-19.8" r="3.6"/>
+    </g>
+    <text y="64" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="700" fill="#201A16">Ø 200 mm (8")</text>
+    <text y="79" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#5D544C">0 · 8 holes</text>
+  </g>
+
+  <!-- Ø225 Drywall -->
+  <g transform="translate(428,310)">
+    <circle r="49" fill="#EFEAE1" stroke="#201A16" stroke-width="2"/>
+    <g fill="#201A16">
+      <circle cx="0" cy="0" r="4"/>
+      <circle cx="0" cy="-30" r="3.8"/><circle cx="21.2" cy="-21.2" r="3.8"/>
+      <circle cx="30" cy="0" r="3.8"/><circle cx="21.2" cy="21.2" r="3.8"/>
+      <circle cx="0" cy="30" r="3.8"/><circle cx="-21.2" cy="21.2" r="3.8"/>
+      <circle cx="-30" cy="0" r="3.8"/><circle cx="-21.2" cy="-21.2" r="3.8"/>
+    </g>
+    <text y="67" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="700" fill="#201A16">Ø 225 mm (9")</text>
+    <text y="82" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#5D544C">9 holes · Drywall</text>
+  </g>
+
+  <!-- Multi-hole extraction -->
+  <g transform="translate(604,310)">
+    <circle r="46" fill="#EFEAE1" stroke="#9A2D18" stroke-width="2"/>
+    <g fill="#5D544C">
+      <circle cx="-24" cy="-24" r="2.2"/><circle cx="-8" cy="-24" r="2.2"/><circle cx="8" cy="-24" r="2.2"/><circle cx="24" cy="-24" r="2.2"/>
+      <circle cx="-32" cy="-8" r="2.2"/><circle cx="-16" cy="-8" r="2.2"/><circle cx="0" cy="-8" r="2.2"/><circle cx="16" cy="-8" r="2.2"/><circle cx="32" cy="-8" r="2.2"/>
+      <circle cx="-32" cy="8" r="2.2"/><circle cx="-16" cy="8" r="2.2"/><circle cx="0" cy="8" r="2.2"/><circle cx="16" cy="8" r="2.2"/><circle cx="32" cy="8" r="2.2"/>
+      <circle cx="-24" cy="24" r="2.2"/><circle cx="-8" cy="24" r="2.2"/><circle cx="8" cy="24" r="2.2"/><circle cx="24" cy="24" r="2.2"/>
+      <circle cx="0" cy="-35" r="2.2"/><circle cx="0" cy="35" r="2.2"/>
+    </g>
+    <text y="64" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="700" fill="#9A2D18">Multi-Hole / Net</text>
+    <text y="79" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#5D544C">Dust-free extraction</text>
+  </g>
+
+  <!-- Delta 90 -->
+  <g transform="translate(748,312)">
+    <path d="M0,-38 Q36,-22 38,24 Q0,38 -38,24 Q-36,-22 0,-38Z" fill="#EFEAE1" stroke="#201A16" stroke-width="2"/>
+    <g fill="#201A16">
+      <circle cx="0" cy="-21" r="3"/><circle cx="16" cy="4" r="3"/><circle cx="-16" cy="4" r="3"/>
+      <circle cx="0" cy="18" r="3"/><circle cx="21" cy="18" r="3"/><circle cx="-21" cy="18" r="3"/>
+    </g>
+    <text y="62" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="700" fill="#201A16">Delta 90 mm</text>
+    <text y="77" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#5D544C">6 holes</text>
+  </g>
+
+  <!-- Delta 140 -->
+  <g transform="translate(874,312)">
+    <path d="M0,-40 Q42,-16 39,26 Q0,39 -39,26 Q-42,-16 0,-40Z" fill="#EFEAE1" stroke="#201A16" stroke-width="2"/>
+    <g fill="#201A16">
+      <circle cx="0" cy="-22" r="3"/><circle cx="-18" cy="-4" r="3"/><circle cx="18" cy="-4" r="3"/>
+      <circle cx="0" cy="4" r="3"/><circle cx="-22" cy="18" r="3"/><circle cx="0" cy="18" r="3"/><circle cx="22" cy="18" r="3"/>
+    </g>
+    <text y="62" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="12" font-weight="700" fill="#201A16">Delta 140 mm</text>
+    <text y="77" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#5D544C">7 holes</text>
+  </g>
+</svg>

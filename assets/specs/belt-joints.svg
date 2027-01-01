@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-label="Cross-section diagrams of five standard abrasive sanding belt joint constructions">
+  <title>Standard Abrasive Belt Joint Types</title>
+  <rect width="960" height="280" fill="#FAF7F2" stroke="#C7BEB0" stroke-width="1"/>
+  <rect x="0" y="0" width="960" height="36" fill="#201A16"/>
+  <text x="20" y="23" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600" letter-spacing="1.2" fill="#F5F1EA">ABRASIVE BELT JOINT CONSTRUCTIONS (CROSS-SECTION)</text>
+  <text x="940" y="23" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#D5CCC0">MAHAJAN TRADERS</text>
+
+  <!-- 1. Overlap Joint -->
+  <g transform="translate(24,78)">
+    <rect width="168" height="168" fill="#EFEAE1" stroke="#CFC7BA"/>
+    <!-- Left belt ply -->
+    <polygon points="14,88 94,88 76,72 14,72" fill="#201A16"/>
+    <!-- Right belt ply overlapping -->
+    <polygon points="78,72 154,72 154,88 96,88" fill="#9A2D18"/>
+    <text x="84" y="122" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" font-weight="700" fill="#201A16">Overlap Joint</text>
+    <text x="84" y="139" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="10.5" fill="#5D544C">Standard high-strength</text>
+    <text x="84" y="153" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="10.5" fill="#5D544C">dry &amp; coarse grinding</text>
+  </g>
+
+  <!-- 2. Overlap Top-Skived -->
+  <g transform="translate(210,78)">
+    <rect width="168" height="168" fill="#EFEAE1" stroke="#CFC7BA"/>
+    <!-- Grain top shaved flush -->
+    <polygon points="14,88 96,88 78,72 14,72" fill="#201A16"/>
+    <polygon points="80,72 154,72 154,88 98,88" fill="#9A2D18"/>
+    <rect x="74" y="66" width="24" height="6" fill="#C97358"/>
+    <line x1="14" y1="71" x2="154" y2="71" stroke="#201A16" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="84" y="122" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" font-weight="700" fill="#201A16">Top-Skived Overlap</text>
+    <text x="84" y="139" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="10.5" fill="#5D544C">Reduced bump for</text>
+    <text x="84" y="153" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="10.5" fill="#5D544C">even finishing pressure</text>
+  </g>
+
+  <!-- 3. Butt Joint (tape underneath) -->
+  <g transform="translate(396,78)">
+    <rect width="168" height="168" fill="#EFEAE1" stroke="#CFC7BA"/>
+    <rect x="14" y="72" width="66" height="14" fill="#201A16"/>
+    <rect x="82" y="72" width="72" height="14" fill="#201A16"/>
+    <!-- Backing tape underneath -->
+    <rect x="52" y="86" width="60" height="7" fill="#9A2D18"/>
+    <text x="84" y="122" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" font-weight="700" fill="#201A16">Butt Joint (Back)</text>
+    <text x="84" y="139" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="10.5" fill="#5D544C">Flush top seam; bi-</text>
+    <text x="84" y="153" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="10.5" fill="#5D544C">directional running</text>
+  </g>
+
+  <!-- 4. Butt Joint Top-Skived -->
+  <g transform="translate(582,78)">
+    <rect width="168" height="168" fill="#EFEAE1" stroke="#CFC7BA"/>
+    <rect x="14" y="72" width="66" height="14" fill="#201A16"/>
+    <rect x="82" y="72" width="72" height="14" fill="#201A16"/>
+    <rect x="52" y="86" width="60" height="7" fill="#9A2D18"/>
+    <rect x="64" y="69" width="36" height="3" fill="#C97358"/>
+    <text x="84" y="122" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" font-weight="700" fill="#201A16">Top-Skived Butt</text>
+    <text x="84" y="139" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="10.5" fill="#5D544C">Precision flat seam for</text>
+    <text x="84" y="153" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="10.5" fill="#5D544C">wide-belt lacquer/wood</text>
+  </g>
+
+  <!-- 5. Tape-on-Top Joint -->
+  <g transform="translate(768,78)">
+    <rect width="168" height="168" fill="#EFEAE1" stroke="#CFC7BA"/>
+    <rect x="14" y="74" width="67" height="14" fill="#201A16"/>
+    <rect x="83" y="74" width="71" height="14" fill="#201A16"/>
+    <!-- Mylar tape on top -->
+    <rect x="54" y="67" width="56" height="7" fill="#9A2D18"/>
+    <text x="84" y="122" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" font-weight="700" fill="#201A16">Tape-on-Top Joint</text>
+    <text x="84" y="139" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="10.5" fill="#5D544C">Thin Mylar tape; ideal</text>
+    <text x="84" y="153" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="10.5" fill="#5D544C">for flexible light belts</text>
+  </g>
+
+  <!-- Legend -->
+  <rect x="24" y="256" width="14" height="8" fill="#201A16"/>
+  <text x="44" y="264" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#5D544C">Belt backing + grain</text>
+  <rect x="200" y="256" width="14" height="8" fill="#9A2D18"/>
+  <text x="220" y="264" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#5D544C">Overlap / splice tape</text>
+  <rect x="380" y="256" width="14" height="8" fill="#C97358"/>
+  <text x="400" y="264" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#5D544C">Skived top-grain zone</text>
+</svg>

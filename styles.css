@@ -1105,6 +1105,34 @@ p {
   max-width: 75ch;
 }
 
+/* Original Technical Specification Diagrams (SVG) */
+.spec-diagram-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+}
+
+.spec-diagram {
+  margin: 0;
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  background-color: var(--color-paper-elev);
+  overflow: hidden;
+}
+
+.spec-diagram img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.spec-diagram figcaption {
+  padding: var(--space-xs) var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  background-color: var(--color-paper-2);
+}
+
 /* Optional timeline utility list */
 .timeline-list {
   list-style: none;

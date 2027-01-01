@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" role="img" aria-label="Standard sanding sheet, velour strip, and longboard formats with dust-extraction holes">
+  <title>Standard Sheet &amp; Strip Formats</title>
+  <rect width="960" height="320" fill="#FAF7F2" stroke="#C7BEB0" stroke-width="1"/>
+  <rect x="0" y="0" width="960" height="36" fill="#201A16"/>
+  <text x="20" y="23" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600" letter-spacing="1.2" fill="#F5F1EA">STANDARD SHEET, VELOUR STRIP &amp; LONGBOARD FORMATS (MM)</text>
+  <text x="940" y="23" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#D5CCC0">MAHAJAN TRADERS</text>
+
+  <!-- 70x125 8-hole -->
+  <g transform="translate(36,68)">
+    <rect width="120" height="66" rx="2" fill="#EFEAE1" stroke="#201A16" stroke-width="1.8"/>
+    <g fill="#201A16">
+      <circle cx="20" cy="18" r="3.4"/><circle cx="46" cy="18" r="3.4"/><circle cx="74" cy="18" r="3.4"/><circle cx="100" cy="18" r="3.4"/>
+      <circle cx="20" cy="48" r="3.4"/><circle cx="46" cy="48" r="3.4"/><circle cx="74" cy="48" r="3.4"/><circle cx="100" cy="48" r="3.4"/>
+    </g>
+    <text x="60" y="90" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" font-weight="700" fill="#201A16">70 × 125 mm</text>
+    <text x="60" y="106" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#5D544C">Velour · 8 holes</text>
+  </g>
+
+  <!-- 81x133 No holes -->
+  <g transform="translate(190,64)">
+    <rect width="126" height="74" rx="2" fill="#EFEAE1" stroke="#201A16" stroke-width="1.8"/>
+    <text x="63" y="94" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" font-weight="700" fill="#201A16">81 × 133 mm</text>
+    <text x="63" y="110" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#5D544C">Velour · No holes</text>
+  </g>
+
+  <!-- 70x198 8-hole -->
+  <g transform="translate(350,68)">
+    <rect width="182" height="66" rx="2" fill="#EFEAE1" stroke="#9A2D18" stroke-width="2"/>
+    <g fill="#201A16">
+      <circle cx="24" cy="18" r="3.4"/><circle cx="68" cy="18" r="3.4"/><circle cx="114" cy="18" r="3.4"/><circle cx="158" cy="18" r="3.4"/>
+      <circle cx="24" cy="48" r="3.4"/><circle cx="68" cy="48" r="3.4"/><circle cx="114" cy="48" r="3.4"/><circle cx="158" cy="48" r="3.4"/>
+    </g>
+    <text x="91" y="90" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" font-weight="700" fill="#9A2D18">70 × 198 mm</text>
+    <text x="91" y="106" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#5D544C">Auto Strip · 8 holes</text>
+  </g>
+
+  <!-- 230x280 Full Sheet (9" x 11") -->
+  <g transform="translate(570,58)">
+    <rect width="166" height="196" rx="2" fill="#EFEAE1" stroke="#9A2D18" stroke-width="2.2"/>
+    <line x1="8" y1="8" x2="158" y2="8" stroke="#9A2D18" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="8" y1="188" x2="158" y2="188" stroke="#9A2D18" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="83" y="92" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="14" font-weight="800" fill="#201A16">9" × 11"</text>
+    <text x="83" y="112" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#9A2D18">230 × 280 mm</text>
+    <text x="83" y="130" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="11" fill="#5D544C">Full Wet/Dry &amp; Wood</text>
+    <text x="83" y="218" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" font-weight="700" fill="#9A2D18">Plain Full Sheet</text>
+    <text x="83" y="234" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#5D544C">Standard No Holes</text>
+  </g>
+
+  <!-- 115x230 & 115x280 10-hole -->
+  <g transform="translate(768,58)">
+    <rect width="156" height="90" rx="2" fill="#EFEAE1" stroke="#201A16" stroke-width="1.8"/>
+    <g fill="#201A16">
+      <circle cx="20" cy="22" r="3.4"/><circle cx="49" cy="22" r="3.4"/><circle cx="78" cy="22" r="3.4"/><circle cx="107" cy="22" r="3.4"/><circle cx="136" cy="22" r="3.4"/>
+      <circle cx="20" cy="68" r="3.4"/><circle cx="49" cy="68" r="3.4"/><circle cx="78" cy="68" r="3.4"/><circle cx="107" cy="68" r="3.4"/><circle cx="136" cy="68" r="3.4"/>
+    </g>
+    <text x="78" y="112" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" font-weight="700" fill="#201A16">115 × 230 / 280 mm</text>
+    <text x="78" y="128" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#5D544C">Half-Sheet · 0 / 10 holes</text>
+  </g>
+
+  <!-- 70x420 Longboard 14-hole -->
+  <g transform="translate(36,204)">
+    <rect width="496" height="58" rx="2" fill="#EFEAE1" stroke="#201A16" stroke-width="1.8"/>
+    <g fill="#201A16">
+      <circle cx="38" cy="18" r="3.4"/><circle cx="108" cy="18" r="3.4"/><circle cx="178" cy="18" r="3.4"/><circle cx="248" cy="18" r="3.4"/><circle cx="318" cy="18" r="3.4"/><circle cx="388" cy="18" r="3.4"/><circle cx="458" cy="18" r="3.4"/>
+      <circle cx="38" cy="40" r="3.4"/><circle cx="108" cy="40" r="3.4"/><circle cx="178" cy="40" r="3.4"/><circle cx="248" cy="40" r="3.4"/><circle cx="318" cy="40" r="3.4"/><circle cx="388" cy="40" r="3.4"/><circle cx="458" cy="40" r="3.4"/>
+    </g>
+    <text x="248" y="80" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="12.5" font-weight="700" fill="#201A16">70 × 420 mm Longboard Auto File Strip</text>
+    <text x="248" y="96" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#5D544C">Velour · 14 holes or Multi-hole pre-cut</text>
+  </g>
+
+  <!-- Roll sizes note box -->
+  <g transform="translate(768,204)">
+    <rect width="156" height="82" rx="2" fill="#EFEAE1" stroke="#C7BEB0" stroke-width="1.4"/>
+    <text x="12" y="22" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#9A2D18">COMMON ROLL SIZES</text>
+    <text x="12" y="40" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#201A16">93 mm × 5 m · 115 × 3 m</text>
+    <text x="12" y="56" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#201A16">115 mm × 5 m · 25 m</text>
+    <text x="12" y="72" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#201A16">115 mm × 50 m · 25–1350</text>
+  </g>
+</svg>

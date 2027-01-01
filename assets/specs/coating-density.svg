@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-label="Coated abrasive cross-section anatomy and open, semi-open, and closed grain density diagram">
+  <title>Coated Abrasive Anatomy &amp; Coating Density</title>
+  <rect width="960" height="280" fill="#FAF7F2" stroke="#C7BEB0" stroke-width="1"/>
+  <rect x="0" y="0" width="960" height="36" fill="#201A16"/>
+  <text x="20" y="23" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600" letter-spacing="1.2" fill="#F5F1EA">COATED ABRASIVE ANATOMY &amp; GRAIN DENSITY</text>
+  <text x="940" y="23" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#D5CCC0">MAHAJAN TRADERS</text>
+
+  <!-- Left: Cross-section anatomy -->
+  <g transform="translate(24,58)">
+    <text x="0" y="14" font-family="'IBM Plex Sans', sans-serif" font-size="13" font-weight="700" fill="#201A16">4-Layer Structure</text>
+    <!-- Backing -->
+    <rect x="0" y="128" width="230" height="36" fill="#201A16"/>
+    <text x="115" y="150" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#F5F1EA">BACKING (Paper / Cloth / Film / Net)</text>
+    <!-- Make coat -->
+    <rect x="0" y="108" width="230" height="20" fill="#B6A58F"/>
+    <!-- Grains -->
+    <g fill="#9A2D18">
+      <polygon points="18,118 32,74 48,118"/>
+      <polygon points="62,118 79,64 96,118"/>
+      <polygon points="110,118 125,70 142,118"/>
+      <polygon points="154,118 172,66 188,118"/>
+      <polygon points="196,118 208,78 220,118"/>
+    </g>
+    <!-- Size coat curve -->
+    <path d="M0,104 Q32,68 54,104 Q79,58 102,104 Q125,62 148,104 Q172,58 192,104 Q208,74 230,104" fill="none" stroke="#5D544C" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <!-- Labels with clean pointers -->
+    <text x="242" y="70" font-family="'IBM Plex Sans', sans-serif" font-size="11.5" font-weight="600" fill="#9A2D18">Abrasive Grain</text>
+    <text x="242" y="84" font-family="'IBM Plex Sans', sans-serif" font-size="10" fill="#5D544C">Alox · SiC · Zirconia · Ceramic</text>
+    <text x="242" y="106" font-family="'IBM Plex Sans', sans-serif" font-size="11.5" font-weight="600" fill="#201A16">Size Coat (+ Anti-Clog)</text>
+    <text x="242" y="120" font-family="'IBM Plex Sans', sans-serif" font-size="10" fill="#5D544C">Stearate / cooling top resin</text>
+    <text x="242" y="142" font-family="'IBM Plex Sans', sans-serif" font-size="11.5" font-weight="600" fill="#201A16">Make Coat &amp; Backing</text>
+    <text x="242" y="156" font-family="'IBM Plex Sans', sans-serif" font-size="10" fill="#5D544C">Resin/Resin or Resin/Glue bond</text>
+  </g>
+
+  <!-- Vertical separator -->
+  <line x1="422" y1="54" x2="422" y2="254" stroke="#CFC7BA" stroke-width="1"/>
+
+  <!-- Right: 3 Coating densities -->
+  <!-- Open Coat -->
+  <g transform="translate(446,66)">
+    <rect width="146" height="106" fill="#EFEAE1" stroke="#CFC7BA"/>
+    <rect x="0" y="86" width="146" height="20" fill="#201A16"/>
+    <g fill="#9A2D18">
+      <polygon points="14,86 24,52 34,86"/>
+      <polygon points="62,86 73,48 84,86"/>
+      <polygon points="112,86 122,52 132,86"/>
+    </g>
+    <text x="73" y="128" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="13" font-weight="700" fill="#201A16">Open (~50–65%)</text>
+    <text x="73" y="145" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="10.5" fill="#5D544C">Softwood, putty, paint</text>
+    <text x="73" y="160" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#9A2D18">Best clog resistance</text>
+  </g>
+
+  <!-- Semi-Open Coat -->
+  <g transform="translate(616,66)">
+    <rect width="146" height="106" fill="#EFEAE1" stroke="#CFC7BA"/>
+    <rect x="0" y="86" width="146" height="20" fill="#201A16"/>
+    <g fill="#9A2D18">
+      <polygon points="10,86 20,52 30,86"/>
+      <polygon points="40,86 50,48 60,86"/>
+      <polygon points="74,86 84,52 94,86"/>
+      <polygon points="104,86 114,48 124,86"/>
+      <polygon points="128,86 136,56 144,86"/>
+    </g>
+    <text x="73" y="128" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="13" font-weight="700" fill="#201A16">Semi-Open (~75%)</text>
+    <text x="73" y="145" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="10.5" fill="#5D544C">Hardwood, MDF, metal</text>
+    <text x="73" y="160" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#9A2D18">Balanced cut &amp; dust</text>
+  </g>
+
+  <!-- Closed Coat -->
+  <g transform="translate(786,66)">
+    <rect width="146" height="106" fill="#EFEAE1" stroke="#CFC7BA"/>
+    <rect x="0" y="86" width="146" height="20" fill="#201A16"/>
+    <g fill="#9A2D18">
+      <polygon points="4,86 13,50 22,86"/>
+      <polygon points="22,86 31,48 40,86"/>
+      <polygon points="40,86 49,50 58,86"/>
+      <polygon points="58,86 67,48 76,86"/>
+      <polygon points="76,86 85,50 94,86"/>
+      <polygon points="94,86 103,48 112,86"/>
+      <polygon points="112,86 121,50 130,86"/>
+      <polygon points="128,86 136,52 144,86"/>
+    </g>
+    <text x="73" y="128" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="13" font-weight="700" fill="#201A16">Closed (~95–100%)</text>
+    <text x="73" y="145" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="10.5" fill="#5D544C">Alloy steel, SS, glass</text>
+    <text x="73" y="160" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#9A2D18">Highest stock removal</text>
+  </g>
+
+  <text x="446" y="258" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#5D544C">Note: Extra-open and perforated PA net backings further reduce loading on primers, sealers, and resinous woods.</text>
+</svg>
