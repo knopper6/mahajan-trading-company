@@ -186,7 +186,7 @@ if (finder) {
         );
         if (home) {
           home.replaceChildren();
-          for (const p of hits.slice(0, 4)) {
+          for (const p of url.size ? hits : []) {
             const a = document.createElement("a");
             a.href = "/products/" + p.slug;
             a.textContent = p.name;

@@ -80,6 +80,35 @@ with sync_playwright() as w:
                 if violations:
                     errors.append((route, size, violations))
     print("layout, console, accessibility", errors)
+    p.goto(base + "/")
+    p.wait_for_selector("#count")
+    product_paths = {x for x in urls if x.startswith("/products/")}
+    assert (
+        set(
+            p.locator(".families li a:first-child").evaluate_all(
+                "links => links.map(a => a.pathname)"
+            )
+        )
+        == product_paths
+    )
+    assert p.locator(".pin").count() == 4
+    for size in (320, 1440):
+        p.set_viewport_size({"width": size, "height": 900})
+        p.locator('label[for="disc-guide"]').click()
+        for diagram in ("disc", "belt", "roll"):
+            assert p.locator(".diagram." + diagram).is_visible()
+            assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            p.keyboard.press("ArrowRight")
+    p.fill("#finder [name=q]", "P1000")
+    assert p.locator("#results a").count() == 3
+    p.click("#finder [type=reset]")
+    p.wait_for_selector("#results a", state="detached")
+    p.evaluate("window.open=url=>window.draft=url")
+    p.select_option('#quote [name="Enquiry type"]', "Dealership")
+    p.select_option("#quote [name=Category]", "sanding-belts")
+    p.click("#quote button")
+    message = parse_qs(urlsplit(p.evaluate("window.draft")).query)["text"][0]
+    assert "Enquiry type: Dealership" in message and "Sanding Belts" in message
     p.goto(base + "/catalog")
     p.wait_for_selector("#count")
     p.fill("[name=q]", "waterproof 1200 grit")
