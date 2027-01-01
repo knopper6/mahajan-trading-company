@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" role="img" aria-label="Mahajan Trading Company — Abrasives and Sandpaper">
-  <title>Mahajan Trading Company</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" role="img" aria-label="Mahajan Traders — Est. 1981, Abrasives and Sandpaper">
+  <title>Mahajan Traders — Est. 1981</title>
   <!-- Emblem -->
   <g transform="translate(4,4)">
     <polygon points="18,4 46,4 60,18 60,46 46,60 18,60 4,46 4,18" fill="#201A16"/>
@@ -12,6 +12,6 @@
   <line x1="80" y1="14" x2="80" y2="58" stroke="#CFC7BA" stroke-width="1.5"/>
   <!-- Wordmark -->
   <text x="94" y="34" font-family="'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="0.04em" fill="#201A16">MAHAJAN</text>
-  <text x="94" y="51" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.22em" fill="#9A2D18">TRADING COMPANY</text>
-  <text x="94" y="63" font-family="'IBM Plex Mono', monospace" font-size="8" font-weight="500" letter-spacing="0.14em" fill="#5D544C">SANDPAPER · ABRASIVES · GHAZIABAD</text>
+  <text x="94" y="51" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="0.28em" fill="#9A2D18">TRADERS</text>
+  <text x="94" y="63" font-family="'IBM Plex Mono', monospace" font-size="8" font-weight="500" letter-spacing="0.14em" fill="#5D544C">EST. 1981 · SANDPAPER · GHAZIABAD</text>
 </svg>

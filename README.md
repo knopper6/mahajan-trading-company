@@ -1,32 +1,33 @@
-# Mahajan Trading Company — Website
+# Mahajan Traders (Est. 1981) — Website
 
-Static HTML/CSS/JS website for **Mahajan Trading Company** (*Mahajan Sandpaper*), Ghaziabad, India — supplying daily-use sandpaper, specialized restoration abrasives for licensed firearms, automotive car-paint wet/dry sheets, and the **FlexiCut®** coated abrasives range across India, with priority focus on **Jammu & Kashmir** and **Punjab**.
+Static HTML/CSS/JS website for **Mahajan Traders** (*Mahajan Sandpaper*), founded by **Late Shri Sharad Mahajan** in **1981** and currently operated by his daughter and proprietor, **Bhavika Mahajan**.
 
-## Contact & Business Details
+Supplying daily-use sandpaper, specialized restoration abrasives for licensed firearms, automotive car-paint wet/dry sheets, and the **FlexiCut®** coated abrasives range across India, with priority focus on **Jammu & Kashmir** and **Punjab**.
 
-- **Brand:** Mahajan Trading Company (Mahajan Sandpaper)
-- **Address:** A169, Shalimar Garden Extension II, Ghaziabad, Uttar Pradesh 201005, India
+## Public Business Details
+
+- **Trade Name:** Mahajan Traders (Proprietorship)
+- **Founded:** 1981 by Late Shri Sharad Mahajan
+- **Proprietor:** Bhavika Mahajan
+- **GSTIN:** `09BFTPM6803E1Z4` (Regular; current registration effective 08/06/2019)
+- **Udyam Registration (MSME):** `UDYAM-UP-29-0098347` (Micro — NIC 47522, Hardware, Paints & DIY Materials)
+- **Address:** FF-1, A-169, Charms Apartment, Block A, Pannu Chowk, Shalimar Garden Extension II, Sahibabad, Ghaziabad, Uttar Pradesh 201005, India
 - **Phone / WhatsApp:** [+91 97110 07729](https://wa.me/919711007729)
 - **Email:** [bhavika1tb@gmail.com](mailto:bhavika1tb@gmail.com)
 
+*(Note: Sensitive financial/personal document fields such as bank account details, IFSC, standalone PAN, turnover, and ID photos are intentionally excluded from this public repository.)*
+
 ## Site Pages
 
-- `index.html` — Homepage, catalog overview, specialty lines, regional dispatch & quick WhatsApp/email inquiry builder
+- `index.html` — Homepage, heritage story (Est. 1981), GST/Udyam credentials, catalog overview, specialty lines, regional dispatch & quick WhatsApp/email inquiry builder
 - `catalog.html` — Complete FlexiCut® product forms, flap-wheel matrix & searchable 26-code / 33-row technical spec sheet
 - `firearm-care-sandpaper.html` — Licensed firearm stock & metal bluing surface prep grit schedule
 - `automotive-paint-sandpaper.html` — Car paint & body-shop refinishing grit guide
 - `daily-use-sandpaper.html` — Everyday household, furniture, door & metal sanding guide
 - `jammu-kashmir.html` — Regional supply page (Srinagar, Jammu, Anantnag, Baramulla & J&K districts)
 - `punjab.html` — Regional supply page (Ludhiana, Amritsar, Jalandhar, Patiala, Bathinda & Punjab hubs)
-- `contact.html` — Full contact details, Google Maps link, all-India coverage & quick inquiry builder
+- `contact.html` — Full registered address, proprietor/registration credentials, Google Maps link, all-India coverage & quick inquiry builder
 - `404.html` — Custom fallback page
-
-## Brand Assets
-
-- `assets/logo-mark.svg` — Octagonal abrasive-wheel monogram emblem
-- `assets/logo-mahajan.svg` — Full horizontal SVG logo lockup
-- `favicon.svg` — Vector favicon
-- `assets/images/*.webp` — Optimized WebP studio photography
 
 ## Cloudflare Pages Deployment & Git Sync
 
@@ -36,7 +37,6 @@ Static HTML/CSS/JS website for **Mahajan Trading Company** (*Mahajan Sandpaper*)
    - **Production branch:** `main`
    - **Build command:** *(leave blank)*
    - **Build output directory:** *(leave blank / `/`)*
-4. `_headers`, `_redirects`, `robots.txt`, `sitemap.xml`, and `site.webmanifest` are configured at the root.
 
 *Reserved project subdomain on Cloudflare:* `mahajan-trading-company.pages.dev`
 

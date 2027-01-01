@@ -1,4 +1,4 @@
-/* Mahajan Trading Company — Progressive Enhancement Script
+/* Mahajan Traders — Progressive Enhancement Script
  * Mobile nav disclosure, live FlexiCut catalog filter, and WhatsApp/Email inquiry builder.
  */
 (function () {
@@ -86,7 +86,7 @@
       var el = form.elements[name];
       return el ? el.value.trim() : "";
     };
-    var lines = ["Hello Mahajan Trading Company,"];
+    var lines = ["Hello Mahajan Traders,"];
     var product = get("product");
     var grit = get("grit");
     var qty = get("quantity");
@@ -165,7 +165,7 @@
         var subject =
           "Sandpaper Quote Inquiry — " +
           product +
-          " (Mahajan Trading Company)";
+          " (Mahajan Traders)";
         var body = buildMessage(form);
         var mailto =
           "mailto:" +
