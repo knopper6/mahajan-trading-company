@@ -75,6 +75,6 @@
     <text x="12" y="39" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#201A16">93 mm × 5 m</text>
     <text x="12" y="55" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#201A16">115 mm × 3 m · 5 m</text>
     <text x="12" y="71" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#201A16">115 mm × 25 m · 50 m</text>
-    <text x="12" y="87" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#201A16">Jumbo: 25–1350 mm</text>
+    <text x="12" y="87" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#201A16">Jumbo: 25-1350 mm</text>
   </g>
 </svg>

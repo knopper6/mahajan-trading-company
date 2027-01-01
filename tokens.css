@@ -8,7 +8,7 @@
  */
 
 :root {
-  /* Palette — OKLCH only, warm emery-paper neutrals tinted to anchor hue */
+  /* Palette - OKLCH only, warm emery-paper neutrals tinted to anchor hue */
   --color-paper:       oklch(96.5% 0.011 78);
   --color-paper-2:     oklch(93.2% 0.013 78);
   --color-paper-3:     oklch(88.8% 0.015 76);
@@ -21,7 +21,7 @@
   --color-ink:         oklch(19%   0.014 55);
   --color-ink-inverse: oklch(96.5% 0.011 78);
 
-  /* Brand accent — burnished aluminium-oxide garnet (< 4% viewport area) */
+  /* Brand accent - burnished aluminium-oxide garnet (< 4% viewport area) */
   --color-accent:       oklch(44% 0.165 30);
   --color-accent-hover: oklch(37% 0.155 30);
   --color-accent-ink:   oklch(97.5% 0.008 80);
@@ -37,15 +37,15 @@
   --color-error-soft:     oklch(94% 0.032 22);
   --color-success:        oklch(39% 0.125 152);
 
-  /* Typography — 2+1 rule (display + body + SKU/spec mono outlier) */
+  /* Typography - 2+1 rule (display + body + SKU/spec mono outlier) */
   --font-display: "Bricolage Grotesque", "Helvetica Neue", ui-sans-serif, sans-serif;
   --font-body:    "IBM Plex Sans", "Helvetica Neue", ui-sans-serif, sans-serif;
   --font-mono:    "IBM Plex Mono", ui-monospace, monospace;
 
   /* Major third (1.25) type scale */
-  --text-xs:      0.75rem;    /* 12px — floor for micro spec badges */
-  --text-sm:      0.875rem;   /* 14px — tabular cells & secondary labels */
-  --text-base:    1rem;       /* 16px — body copy floor */
+  --text-xs:      0.75rem;    /* 12px - floor for micro spec badges */
+  --text-sm:      0.875rem;   /* 14px - tabular cells & secondary labels */
+  --text-base:    1rem;       /* 16px - body copy floor */
   --text-md:      1.25rem;    /* 20px */
   --text-lg:      1.5625rem;  /* 25px */
   --text-xl:      1.9531rem;  /* 31.25px */
@@ -85,7 +85,7 @@
   --shadow-whisper: 0 1px 3px oklch(20% 0.015 55 / 0.07);
   --shadow-fab:     0 4px 16px oklch(19% 0.015 55 / 0.18);
 
-  /* Motion — exponential ease-out, zero bounce */
+  /* Motion - exponential ease-out, zero bounce */
   --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);

@@ -1,4 +1,4 @@
-/* Mahajan Traders — Progressive Enhancement Script
+/* Mahajan Traders - Progressive Enhancement Script
  * Mobile nav disclosure, live catalog application filter, and WhatsApp/Email inquiry builder.
  */
 (function () {
@@ -163,7 +163,7 @@
           ? form.elements["product"].value.trim()
           : "Sandpaper & Abrasives";
         var subject =
-          "Sandpaper Quote Inquiry — " +
+          "Sandpaper Quote Inquiry - " +
           product +
           " (Mahajan Traders)";
         var body = buildMessage(form);

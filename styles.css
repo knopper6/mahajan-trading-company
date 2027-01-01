@@ -1,4 +1,4 @@
-/* Mahajan Traders (Est. 1981) — Catalogue Stylesheet
+/* Mahajan Traders (Est. 1981) - Catalogue Stylesheet
  * Imports tokens.css (all colours, fonts, spacing, motion drawn from tokens).
  */
 @import url("tokens.css");
@@ -93,7 +93,7 @@ a:hover {
   transform: translateY(0);
 }
 
-/* Typography — roman-only headings (zero italic headers) */
+/* Typography - roman-only headings (zero italic headers) */
 h1,
 h2,
 h3,
@@ -401,7 +401,7 @@ p {
   margin-top: var(--space-xs);
 }
 
-/* Buttons & Chips (C1 / C3) — single-line nowrap, >=44px hit target */
+/* Buttons & Chips (C1 / C3) - single-line nowrap, >=44px hit target */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -1360,7 +1360,7 @@ p {
   text-decoration: underline;
 }
 
-/* FAQ Accordion — native <details> works without JS */
+/* FAQ Accordion - native <details> works without JS */
 .faq-list {
   border-top: var(--rule-hair) solid var(--color-rule-strong);
 }
@@ -1520,7 +1520,7 @@ p {
   color: var(--color-rule);
 }
 
-/* Quick floating WhatsApp button — compact, accessible, safe-area aware */
+/* Quick floating WhatsApp button - compact, accessible, safe-area aware */
 .wa-fab {
   position: fixed;
   right: max(0.75rem, env(safe-area-inset-right));

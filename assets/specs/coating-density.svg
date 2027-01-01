@@ -46,7 +46,7 @@
       <polygon points="62,86 73,48 84,86"/>
       <polygon points="112,86 122,52 132,86"/>
     </g>
-    <text x="73" y="128" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="13" font-weight="700" fill="#201A16">Open (~50–65%)</text>
+    <text x="73" y="128" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="13" font-weight="700" fill="#201A16">Open (~50-65%)</text>
     <text x="73" y="145" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="10.5" fill="#5D544C">Softwood, putty, paint</text>
     <text x="73" y="160" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#9A2D18">Best clog resistance</text>
   </g>
@@ -81,7 +81,7 @@
       <polygon points="112,86 121,50 130,86"/>
       <polygon points="128,86 136,52 144,86"/>
     </g>
-    <text x="73" y="128" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="13" font-weight="700" fill="#201A16">Closed (~95–100%)</text>
+    <text x="73" y="128" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="13" font-weight="700" fill="#201A16">Closed (~95-100%)</text>
     <text x="73" y="145" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="10.5" fill="#5D544C">Alloy steel, SS, glass</text>
     <text x="73" y="160" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#9A2D18">Highest stock removal</text>
   </g>
