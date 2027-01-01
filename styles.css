@@ -1096,7 +1096,7 @@ p {
   max-width: 75ch;
 }
 
-/* Timeline / Heritage strip (FlexiCut real milestones from catalog PDF) */
+/* Optional timeline utility list */
 .timeline-list {
   list-style: none;
   margin: 0;

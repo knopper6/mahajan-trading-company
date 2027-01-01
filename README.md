@@ -2,7 +2,7 @@
 
 Static HTML/CSS/JS website for **Mahajan Traders** (*Mahajan Sandpaper*), founded by **Late Shri Sharad Mahajan** in **1981** and currently operated by his daughter and proprietor, **Bhavika Mahajan**.
 
-Supplying daily-use sandpaper, specialized restoration abrasives for licensed firearms, automotive car-paint wet/dry sheets, and the **FlexiCut®** coated abrasives range across India, with priority focus on **Jammu & Kashmir** and **Punjab**.
+Supplying all types of sandpaper—daily-use sheets, emery cloth, waterproof wet/dry silicon carbide paper, Velcro DA discs, belts, flap wheels, sponges, non-woven pads, and steel wool—for licensed firearm care, automotive car paint, woodworking, and industrial use across India, with priority focus on **Jammu & Kashmir** and **Punjab**.
 
 ## Public Business Details
 
@@ -20,7 +20,7 @@ Supplying daily-use sandpaper, specialized restoration abrasives for licensed fi
 ## Site Pages
 
 - `index.html` — Homepage, heritage story (Est. 1981), GST/Udyam credentials, catalog overview, specialty lines, regional dispatch & quick WhatsApp/email inquiry builder
-- `catalog.html` — Complete FlexiCut® product forms, flap-wheel matrix & searchable 26-code / 33-row technical spec sheet
+- `catalog.html` — 12 core sandpaper & abrasive product types plus searchable 24-row industry-standard application chart
 - `firearm-care-sandpaper.html` — Licensed firearm stock & metal bluing surface prep grit schedule
 - `automotive-paint-sandpaper.html` — Car paint & body-shop refinishing grit guide
 - `daily-use-sandpaper.html` — Everyday household, furniture, door & metal sanding guide
@@ -40,6 +40,6 @@ Supplying daily-use sandpaper, specialized restoration abrasives for licensed fi
 
 *Reserved project subdomain on Cloudflare:* `mahajan-trading-company.pages.dev`
 
-## Attribution
+## Coverage Note
 
-FlexiCut® product specifications and manufacturing timeline are referenced from the Flexible Abrasives Pvt Ltd. (Chh. Sambhajinagar / Aurangabad, Maharashtra) catalog.
+All product listings reflect standard industry abrasive formats supplied by Mahajan Traders for lawful cosmetic, restoration, automotive, household, and industrial finishing.

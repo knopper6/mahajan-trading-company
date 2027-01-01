@@ -1,5 +1,5 @@
 /* Mahajan Traders — Progressive Enhancement Script
- * Mobile nav disclosure, live FlexiCut catalog filter, and WhatsApp/Email inquiry builder.
+ * Mobile nav disclosure, live catalog application filter, and WhatsApp/Email inquiry builder.
  */
 (function () {
   "use strict";
