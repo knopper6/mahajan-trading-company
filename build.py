@@ -47,6 +47,11 @@ with Image.open("assets/logo-mahajan-traders.webp") as logo_image:
     logo_image.resize((440, 116), Image.Resampling.LANCZOS).save(
         out / "assets/brand.webp", quality=86
     )
+mobile_plate = "assets/images/hero-abrasives-mobile.avif"
+with Image.open("assets/images/hero-abrasives.webp") as source:
+    source.resize((720, 540), Image.Resampling.LANCZOS).save(
+        out / mobile_plate, quality=48, speed=6
+    )
 for name in images.values():
     with Image.open(f"assets/images/{name}.webp") as im:
         im.resize((768, 576), Image.Resampling.LANCZOS).save(
@@ -57,10 +62,12 @@ for name in images.values():
         )
 
 
-def photo(key, hero=False):
+def photo(
+    key, hero=False, sizes="(max-width:760px) 92vw, (max-width:1350px) 44vw, 595px"
+):
     src = "/assets/images/" + images[key]
     loading = 'fetchpriority="high"' if hero else 'loading="lazy"'
-    return f'<img src="{src}.webp" srcset="{src}-512.webp 512w, {src}-768.webp 768w, {src}.webp {Image.open("assets/images/" + images[key] + ".webp").width}w" sizes="(max-width:760px) 92vw, (max-width:1350px) 44vw, 595px" width="960" height="720" alt="{alts[key]}" {loading}>'
+    return f'<img src="{src}.webp" srcset="{src}-512.webp 512w, {src}-768.webp 768w, {src}.webp {Image.open("assets/images/" + images[key] + ".webp").width}w" sizes="{sizes}" width="960" height="720" alt="{alts[key]}" {loading}>'
 
 
 def link(url, label, cls=""):
@@ -215,6 +222,7 @@ def page(route, title, desc, body, p=None):
         )
     meta = '<meta name="robots" content="noindex">' if route == "/404" else ""
     home_css = (
+        f'<link rel="preload" as="image" type="image/avif" media="(max-width: 520px)" href="/{mobile_plate}" fetchpriority="high">'
         '<link rel="preload" href="/assets/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/home.css">'
         if route == "/"
         else ""
@@ -390,7 +398,10 @@ def showcase():
         url = path(by_slug[slug])
         pins += f'<a href="{url}" aria-label="{i:02} {label}" class="pin pin-{i}">{i:02}</a>'
         legend += f'<a href="{url}"><span>{i:02}</span> {label}</a>'
-    image = photo("h", True).replace("44vw, 595px", "58vw, 850px")
+    fallback = photo(
+        "h", True, "(max-width:760px) 100vw, (max-width:1600px) 56vw, 896px"
+    )
+    image = f'<picture><source type="image/avif" media="(max-width: 520px)" srcset="/{mobile_plate}">{fallback}</picture>'
     return f'<figure class="sample"><div>{image}{pins}</div><figcaption>{legend}</figcaption></figure>'
 
 
@@ -460,7 +471,7 @@ def directory():
             detail = f"<span>{e(formats[slug])}</span>" if slug in formats else ""
             items += f'<li id="{p["anchor"]}"><a href="{path(p)}">{e(labels[slug])}{detail}</a>{wa(p["name"], icon=True)}</li>'
         sections.append(
-            f"<article>{photo(key)}<h3>{e(heading)}</h3><p>{e(intro)}</p><ul>{items}</ul></article>"
+            f"""<article>{photo(key, sizes="(max-width:760px) 90vw, (max-width:940px) 38vw, (max-width:1422px) 29vw, 405px")}<h3>{e(heading)}</h3><p>{e(intro)}</p><ul>{items}</ul></article>"""
         )
     return "".join(sections)
 
@@ -682,5 +693,6 @@ if "--sync-root" in sys.argv:
         shutil.copy(out / rel, rel)
     for rel in ["sitemap.xml", "robots.txt", "catalogue.pdf", "assets/brand.webp"]:
         shutil.copy(out / rel, rel)
+    shutil.copy(out / mobile_plate, mobile_plate)
     for image in (out / "assets/images").glob("*-[0-9]*.webp"):
         shutil.copy(image, "assets/images")
