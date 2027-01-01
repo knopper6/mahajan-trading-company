@@ -1,0 +1,16 @@
+{
+  "name": "Mahajan Trading Company — Sandpaper & Coated Abrasives",
+  "short_name": "Mahajan Sandpaper",
+  "description": "Daily-use, licensed firearm restoration, automotive car paint, and FlexiCut industrial coated abrasives. Ghaziabad supply to all India, Jammu & Kashmir, and Punjab.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F5F1EA",
+  "theme_color": "#201A16",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

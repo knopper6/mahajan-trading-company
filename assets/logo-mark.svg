@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mahajan Trading Company mark">
+  <title>Mahajan Trading Company</title>
+  <!-- Outer octagonal abrasive wheel frame -->
+  <polygon points="18,4 46,4 60,18 60,46 46,60 18,60 4,46 4,18" fill="#201A16"/>
+  <!-- Inner fine catalog hairline -->
+  <polygon points="20.5,9.5 43.5,9.5 54.5,20.5 54.5,43.5 43.5,54.5 20.5,54.5 9.5,43.5 9.5,20.5" fill="none" stroke="#9A2D18" stroke-width="2"/>
+  <!-- Geometric M built from precision belt facets -->
+  <path d="M18 45V19h6.4l7.6 13.2L39.6 19H46v26h-6.2V30.1L33.5 41h-3l-6.3-10.9V45H18Z" fill="#F5F1EA"/>
+  <!-- Oxide-red abrasive grit notch at center chevron -->
+  <polygon points="32,26.8 35.6,20 28.4,20" fill="#9A2D18"/>
+  <!-- Base rule / sanding plane bar -->
+  <rect x="18" y="47.5" width="28" height="2.4" fill="#9A2D18"/>
+</svg>
