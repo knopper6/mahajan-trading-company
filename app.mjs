@@ -59,7 +59,10 @@ for (const d of all("#nav details"))
 for (const type of ["click", "focusin"])
   document.addEventListener(type, (e) => {
     if (!(e.target instanceof Element)) return;
-    if (!e.target.closest("header") || e.target.closest("header a"))
+    if (
+      !e.target.closest("header") ||
+      (type === "click" && e.target.closest("header a"))
+    )
       closeMenu();
     else if (!e.target.closest("details"))
       all("#nav details").forEach((d) => (d.open = false));
@@ -186,7 +189,7 @@ if (finder) {
         );
         if (home) {
           home.replaceChildren();
-          for (const p of hits.slice(0, 4)) {
+          for (const p of url.size ? hits : []) {
             const a = document.createElement("a");
             a.href = "/products/" + p.slug;
             a.textContent = p.name;

@@ -22,6 +22,7 @@ for f in [
     "favicon.png",
     "site.webmanifest",
     "styles.css",
+    "home.css",
     "app.mjs",
     "search.mjs",
     "products.json",
@@ -192,6 +193,8 @@ def page(route, title, desc, body, p=None):
             }
         )
     meta = '<meta name="robots" content="noindex">' if route == "/404" else ""
+    if route == "/":
+        meta += '<link rel="stylesheet" href="/home.css">'
     ga = os.getenv("GA4_ID", "")
     token = os.getenv("GSC_TOKEN", "")
     if token:
@@ -248,7 +251,18 @@ def finder():
 <button>Find products</button><button type="reset">Clear filters</button></form><p role="status" id="count"></p><div id="empty" hidden>Try a different grit or remove a filter. {wa("an unlisted abrasive", "Ask on WhatsApp")}</div><p>Ranges indicate suitability. Please confirm individual grades, dimensions and stock before ordering.</p>"""
 
 
-quoteform = f'''<section id="quick-inquiry"><small>Wholesale · Retail · Dealership</small><h2>Request a quotation</h2><p>Choose a product group or describe your requirement. Other fields are optional.</p>
+def quotation(buyer=False):
+    purpose = (
+        select(
+            "Enquiry type",
+            "Enquiry type",
+            {x: x for x in ("Wholesale", "Retail", "Dealership")},
+            "Select if known",
+        )
+        if buyer
+        else ""
+    )
+    return f'''<section id="quick-inquiry"><small>Wholesale · Retail · Dealership</small><h2>Request a quotation</h2><p>Choose a product group or describe your requirement. Other fields are optional.</p>
 <form method="dialog" id="quote" data-phone="{phone}" data-email="{email}">
 {select("Category", "Product group", categories, "Help me choose")}
 <label>Specific product<input name="Product" list="formats" maxlength="100"></label><datalist id="formats">{options({r["name"]: r["name"] for p in data for r in p["items"]})}</datalist>
@@ -256,7 +270,7 @@ quoteform = f'''<section id="quick-inquiry"><small>Wholesale · Retail · Dealer
 <label>Dimensions<input name="Dimensions" placeholder="Width × length or diameter" maxlength="60"></label><label>Quantity<input name="Quantity" placeholder="Sheets, boxes or rolls" maxlength="50"></label>
 <label>Delivery city and state<input name="Delivery location" maxlength="100"></label><label>Name or business<input autocomplete="name" name="Name" maxlength="100"></label>
 <label>Indian mobile number<input name="Mobile" autocomplete="tel" type="tel" pattern="(?:[+]91 ?)?[6-9][0-9]{{9}}" title="Enter 10 digits starting with 6–9, optionally with +91"></label>
-<label class="wide">Additional requirements<textarea name="Requirements" maxlength="500" rows="3"></textarea></label>
+{purpose}<label class="wide">Additional requirements<textarea name="Requirements" maxlength="500" rows="3"></textarea></label>
 <div class="wide">Review the draft in WhatsApp or your email app. You send it there. This site does not save your details.</div><button>Open WhatsApp draft</button><button value="email">Open email draft</button><div role="status"></div></form><noscript>{call} or {mail}</noscript></section>'''
 
 
@@ -304,23 +318,161 @@ def faq(items):
     )
 
 
+# A catalogue record can be referenced from several places on the homepage.
+by_slug = {p["slug"]: p for p in data}
+
+
+def showcase():
+    labels = [
+        ("abrasive-cloth-rolls", "Cloth rolls"),
+        ("sanding-belts", "Belts"),
+        ("flap-wheels", "Flap wheels"),
+        ("waterproof-sandpaper", "Sheets"),
+    ]
+    pins = legend = ""
+    for i, (slug, label) in enumerate(labels, 1):
+        url = path(by_slug[slug])
+        pins += f'<a href="{url}" aria-label="{i:02} {label}" class="pin pin-{i}">{i:02}</a>'
+        legend += f'<a href="{url}"><span>{i:02}</span> {label}</a>'
+    return f'<figure class="sample"><div>{photo("h", True)}{pins}</div><figcaption>{legend}</figcaption></figure>'
+
+
+def directory():
+    groups = [
+        (
+            "d",
+            "Sheets & hand finishing",
+            "For wood, wall putty, automotive paint and curved surfaces.",
+            [
+                "waterproof-sandpaper",
+                "wood-wall-sandpaper",
+                "sanding-sponges",
+                "steel-wool",
+            ],
+        ),
+        (
+            "r",
+            "Rolls, belts & sleeves",
+            "For lathe work, panel calibration and internal grinding.",
+            [
+                "emery-cloth-rolls",
+                "abrasive-cloth-rolls",
+                "sanding-belts",
+                "sanding-sleeves",
+            ],
+        ),
+        (
+            "c",
+            "Discs, wheels & pads",
+            "For orbital sanding, weld blending and satin finishes.",
+            [
+                "velcro-sanding-discs",
+                "flap-wheels",
+                "flap-discs",
+                "resin-fibre-discs",
+                "non-woven-abrasives",
+            ],
+        ),
+    ]
+    sections = []
+    for key, heading, intro, slugs in groups:
+        items = ""
+        for slug in slugs:
+            p = by_slug[slug]
+            items += f'<li id="{p["anchor"]}">{link(path(p), p["name"])}{wa(p["name"], "WhatsApp")}</li>'
+        sections.append(
+            f"<article>{photo(key)}<h3>{e(heading)}</h3><p>{e(intro)}</p><ul>{items}</ul></article>"
+        )
+    return "".join(sections)
+
+
+def workshop():
+    jobs = [
+        (
+            "Automotive refinishing",
+            "waterproof-sandpaper",
+            "Ultra-Fine Wet Sheet",
+            "For fine work on clearcoat and headlight lenses, specify the finish you are correcting. Primer preparation needs a different grade.",
+            "/automotive-paint-sandpaper",
+            "See the paint stage chart",
+        ),
+        (
+            "Metal fabrication",
+            "flap-discs",
+            "Flap Disc (T27 / T29)",
+            "For blending a weld or chamfering an edge, check the disc profile, grinder diameter and workpiece material.",
+            "/catalog?app=metal",
+            "Compare metalworking abrasives",
+        ),
+        (
+            "Wood & furniture",
+            "wood-wall-sandpaper",
+            "Stearated Wood Paper",
+            "For sealer and lacquer, an open paper backing helps limit clogging. Tell us whether you are sanding a bare panel or a coated surface.",
+            "/catalog?app=wood",
+            "Compare woodworking formats",
+        ),
+        (
+            "Painting & wall preparation",
+            "wood-wall-sandpaper",
+            "Wall Putty Sheet",
+            "For dry sanding putty or plaster before painting, specify the surface condition and whether you use a hand block or a machine.",
+            "/daily-use-sandpaper",
+            "See the household sanding guide",
+        ),
+    ]
+    items = ""
+    for heading, slug, name, note, url, action in jobs:
+        p = by_slug[slug]
+        record = next(r for r in p["items"] if r["name"] == name)
+        grade = e(record["grade"].replace("-", "–"))
+        items += f"""<article><h3>{e(heading)}</h3><div class="specimen">{link(path(p), name)}<strong>{grade}</strong></div>
+        <small>{e(record["grain"])} · {e(record["mode"])}</small>
+        <p>{e(note)}</p>{link(url, action + " →")}</article>"""
+    return items
+
+
+home_faq = [
+    (
+        "How do I ask for wholesale or dealership rates?",
+        "List each format, size and grit with the quantity required. For resale, include your shop name, delivery PIN code and whether you need assorted packs, full rolls or cartons.",
+    ),
+    (
+        "Can I order a few sheets for a repair?",
+        "Yes. We serve retail buyers as well as trade customers. Ask for the pack size and price for your chosen grade.",
+    ),
+    (
+        "Can I order a belt to fit my machine?",
+        "Share the width and full loop length, the machine model and the material you sand. We can check the backing, joint and dimensions for your application.",
+    ),
+    (
+        "Is every grit in the listed range in stock?",
+        "The ranges describe product applications. Ask us to confirm the exact grade, dimensions, price and current availability before ordering.",
+    ),
+    (
+        "What if I don’t know which abrasive to buy?",
+        "Tell us what you are sanding, what you need to remove and the finish you want. If you have an old sheet or belt, attach a photo of the printed backing when you send your WhatsApp message.",
+    ),
+]
 page(
     "/",
     "Sandpaper & Abrasives Supplier in India | Mahajan Traders",
     "Buy waterproof sandpaper, emery rolls, sanding belts, Velcro discs and industrial abrasives from Mahajan Traders. Established in 1981. Pan-India supply.",
-    f"""
-<section class="hero"><div><small>Established in 1981 • Ghaziabad, India</small>
-<h1>Sandpaper &amp; Industrial Abrasives Supplier in India</h1>
-<p>From everyday sanding sheets to precision industrial abrasives. Wholesale and retail supply across India.</p>
-<div class="hero__actions"><a class="btn" href="#quick-inquiry">Get Wholesale Prices</a><a class="btn outline" href="/catalog">Explore Products →</a></div></div>{photo("h", True)}</section>
-<div class="trust"><span>Established in 1981</span><span>GST Registered</span><span>MSME Registered</span><span>Pan-India Supply</span></div>
-<section><small>Product directory</small><h2>Shop by abrasive type</h2>{cards()}<p>{download}</p></section>
-<section class="panel"><small>Product finder</small><h2>Find a grit for your application</h2>{finder()}<div id="results"></div></section>
-<section><h2>Industries served</h2><div class="links">{links(industries)}</div></section>
-<section><h2>Why choose Mahajan Traders?</h2><div class="grid"><div><h3>Trade and retail quantities</h3>Request assorted sheets for a workshop or rolls and cartons for resale.</div><div><h3>Made to fit</h3>Specify your belt length, roll width or disc hole pattern when you enquire.</div><div><h3>Technical references</h3>Compare grain, backing and sanding methods in our <a href="/catalog#spec-sheet">application chart</a>.</div></div></section>
-<section id="about-mahajan-traders" class="hero">{photo("r")}<div><small>Our history</small><h2>In the abrasives trade since 1981</h2><p>Late Shri Sharad Mahajan founded Mahajan Traders in 1981. Today his daughter, Bhavika Mahajan, runs the business from Sahibabad, Ghaziabad, supplying workshops, factories, hardware dealers and individual buyers.</p><a href="/contact">Business registration and address →</a></div></section>
-<section><h2>From Ghaziabad to destinations across India</h2><p>We supply Delhi NCR, including Noida and Faridabad, and dispatch across India. See our guides for <a href="/punjab">Punjab</a> and <a href="/jammu-kashmir">Jammu &amp; Kashmir</a>. Include your city and PIN code for freight enquiries.</p></section>{quoteform}
-<section>{faq([("How do I get a wholesale price?", "Tell us the product, grade, dimensions, quantity and delivery city. For dealership enquiries, include your business name and the products you intend to stock."), ("Can I buy smaller quantities?", "Yes, we serve retail buyers as well as bulk orders. Ask for pack sizes and available grades."), ("What if I only know the surface?", "Share the material, current finish and whether you sand by hand or machine. We can help narrow down the options.")])}</section>""",
+    fragment("home").format(
+        showcase=showcase(),
+        gst=biz["gst"],
+        udyam=biz["udyam"],
+        directory=directory(),
+        download=download,
+        finder=finder(),
+        jobs=workshop(),
+        industries=links(industries),
+        disc_url=path(by_slug["velcro-sanding-discs"]),
+        belt_url=path(by_slug["sanding-belts"]),
+        roll_url=path(by_slug["abrasive-cloth-rolls"]),
+        quoteform=quotation(buyer=True),
+        faq=faq(home_faq),
+    ),
 )
 page(
     "/catalog",
@@ -333,7 +485,7 @@ page(
     "/contact",
     "Contact Mahajan Traders | Sandpaper Dealer in Ghaziabad",
     "Request a quotation for retail, wholesale or dealership supply from Sahibabad, Ghaziabad. Contact Bhavika Mahajan by phone, WhatsApp or email.",
-    f"""<h1>Contact Mahajan Traders</h1><p>{call} · {mail} · {download}</p>{quoteform}<section><h2>Registered office &amp; dispatch</h2><p>{link("https://maps.google.com/?q=" + quote(address), address)}</p>Proprietor · Bhavika Mahajan<br>GSTIN (Regular) · {biz["gst"]} · Registered 8 June 2019 (current unit)<br>Udyam (MSME, Micro) · {biz["udyam"]} · NIC 47522</section>"""
+    f"""<h1>Contact Mahajan Traders</h1><p>{call} · {mail} · {download}</p>{quotation()}<section><h2>Registered office &amp; dispatch</h2><p>{link("https://maps.google.com/?q=" + quote(address), address)}</p>Proprietor · Bhavika Mahajan<br>GSTIN (Regular) · {biz["gst"]} · Registered 8 June 2019 (current unit)<br>Udyam (MSME, Micro) · {biz["udyam"]} · NIC 47522</section>"""
     + fragment("coverage"),
 )
 tips = [
