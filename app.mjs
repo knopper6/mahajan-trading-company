@@ -89,6 +89,12 @@ if (form) {
     form.querySelector("[role=status]").textContent = "";
   };
   form.oninput = update;
+  for (const link of all("[data-buyer]")) {
+    link.addEventListener("click", () => {
+      form.elements["Enquiry type"].value = link.dataset.buyer;
+      update();
+    });
+  }
   form.onsubmit = (e) => {
     e.preventDefault();
     if (!category.value && !product.value.trim() && !notes.value.trim()) {
@@ -144,6 +150,13 @@ if (finder) {
     if (field.name && params.has(field.name))
       field.value = params.get(field.name);
   const rows = all("[data-group]");
+  const grades = all("[data-grit]");
+  const refine = finder.querySelector(".refine");
+  if (
+    refine &&
+    [...refine.querySelectorAll("input,select")].some((field) => field.value)
+  )
+    refine.open = true;
   let timer;
   fetch("/products.json")
     .then((r) => r.json())
@@ -189,10 +202,29 @@ if (finder) {
         );
         if (home) {
           home.replaceChildren();
+          for (const grade of grades) {
+            if (grade.dataset.grit === f.grit)
+              grade.setAttribute("aria-current", "true");
+            else grade.removeAttribute("aria-current");
+          }
+          if (refine) {
+            const count = [...refine.querySelectorAll("input,select")].filter(
+              (field) => field.value,
+            ).length;
+            refine.querySelector("summary").textContent = count
+              ? "Filters (" + count + ")"
+              : "More filters";
+          }
           for (const p of url.size ? hits : []) {
             const a = document.createElement("a");
             a.href = "/products/" + p.slug;
             a.textContent = p.name;
+            const specs = document.createElement("small");
+            const ranges = found
+              .get(p.slug)
+              .map((i) => p.items[i].grade.replace("-", "–"));
+            specs.textContent = [...new Set(ranges)].join(" · ");
+            a.append(specs);
             home.append(a);
           }
         } else $("table").hidden = !total;
@@ -205,7 +237,31 @@ if (finder) {
           }, 550);
         }
       }
-      finder.oninput = () => filter(true);
+      for (const grade of grades) {
+        grade.addEventListener("click", (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+            return;
+          event.preventDefault();
+          const { q, grit } = finder.elements;
+          // Replace only the P-grade and retain product terms and other filters.
+          q.value = q.value
+            .replace(/\b(?:p\s*-?\s*)?\d+(?:\s*grits?)?\b/gi, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+          grit.value =
+            grit.value === grade.dataset.grit ? "" : grade.dataset.grit;
+          filter(true);
+        });
+      }
+      finder.oninput = (event) => {
+        if (
+          home &&
+          event.target === finder.elements.q &&
+          /\d/.test(event.target.value)
+        )
+          finder.elements.grit.value = "";
+        filter(true);
+      };
       finder.onreset = () => setTimeout(() => filter(), 0);
       if (!home)
         finder.onsubmit = (e) => {
