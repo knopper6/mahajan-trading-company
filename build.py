@@ -47,10 +47,14 @@ with Image.open("assets/logo-mahajan-traders.webp") as logo_image:
     logo_image.resize((440, 116), Image.Resampling.LANCZOS).save(
         out / "assets/brand.webp", quality=86
     )
-mobile_plate = "assets/images/hero-abrasives-mobile.avif"
-with Image.open("assets/images/hero-abrasives.webp") as source:
-    source.resize((720, 540), Image.Resampling.LANCZOS).save(
-        out / mobile_plate, quality=48, speed=6
+mobile_plate = "assets/images/industrial-abrasives-phone.avif"
+with Image.open("assets/images/industrial-abrasives-phone.webp") as source:
+    source.resize((680, 374), Image.Resampling.LANCZOS).save(
+        out / mobile_plate, quality=45, speed=6
+    )
+with Image.open("assets/logo-mahajan-traders.webp") as source:
+    source.resize((320, 84), Image.Resampling.LANCZOS).save(
+        out / "assets/brand-small.webp", quality=82
     )
 for name in images.values():
     with Image.open(f"assets/images/{name}.webp") as im:
@@ -141,8 +145,13 @@ def masthead(home):
     else:
         location = "Sahibabad, Ghaziabad · Pan-India supply"
         contact = f"{call}　 {mail}"
+    brand = (
+        f'<picture><source media="(max-width:760px)" srcset="/assets/brand-small.webp">{logo}</picture>'
+        if home
+        else logo
+    )
     return f"""<a href="#main" class="skip">Skip to content</a><div class="bar" role="region" aria-label="Business information"><div class="wrap">{location} <span>{contact}</span></div></div>
-<header><div class="wrap"><a href="/">{logo}</a><button id="toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+<header><div class="wrap"><a href="/">{brand}</a><button id="toggle" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav" aria-label="Main"><a href="/">Home</a>{menu("Products", {"All products & specifications": "/catalog", **products})}{menu("Industries", industries)}
 <a href="/grit-guide">Grit Guide</a>{menu("Locations", locations)}<a href="/#about-mahajan-traders">About Us</a><a href="/contact">Contact</a></nav><a class="btn" href="/contact#quick-inquiry">{symbol("quote") if home else ""}Get Quote</a></div></header>"""
 
@@ -221,8 +230,11 @@ def page(route, title, desc, body, p=None):
             }
         )
     meta = '<meta name="robots" content="noindex">' if route == "/404" else ""
+    if route == "/":
+        img = domain + "/assets/images/industrial-abrasives.webp"
     home_css = (
-        f'<link rel="preload" as="image" type="image/avif" media="(max-width: 520px)" href="/{mobile_plate}" fetchpriority="high">'
+        f'<link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" href="/{mobile_plate}" fetchpriority="high">'
+        '<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>'
         '<link rel="preload" href="/assets/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/home.css">'
         if route == "/"
         else ""
@@ -274,13 +286,17 @@ def select(name, title, mapping, first):
     return f'<label>{title}<select name="{name}"><option value="">{first}</option>{options(mapping)}</select></label>'
 
 
-def finder():
-    return f"""<form action="/catalog" id="finder"><label class="wide">Search by product, application or grit<input name="q" type="search" placeholder="Try waterproof 1200 grit" maxlength="90" list="suggestions"></label><datalist id="suggestions">{options({k: k for k in categories})}</datalist>
-{select("category", "Product group", categories, "All products")}{select("app", "Application", apps, "All applications")}
+def finder(home=False):
+    controls = f"""{select("category", "Product group", categories, "All products")}{select("app", "Application", apps, "All applications")}
 <label>Required grit<input name="grit" type="number" min="1" max="9999" placeholder="e.g. 800"></label>
 {select("grain", "Abrasive grain", {x: x for x in ["Aluminium Oxide", "Silicon Carbide", "Zirconia", "Ceramic", "Non-Woven", "Steel Wool"]}, "All grains")}
 {select("mode", "Sanding method", {x: x for x in ["Wet", "Dry", "Oil"]}, "All methods")}
-<button>Find products</button><button type="reset">Clear filters</button></form><p role="status" id="count"></p><div id="empty" hidden>Try a different grit or remove a filter. {wa("an unlisted abrasive", "Ask on WhatsApp")}</div><p>Ranges indicate suitability. Please confirm individual grades, dimensions and stock before ordering.</p>"""
+"""
+    status = '<p role="status" id="count"></p>'
+    if home:
+        controls = f'<details class="refine"><summary>More filters</summary><div>{controls}</div></details>'
+    return f"""<form action="/catalog" id="finder"><label class="wide">Search by product, application or grit<input name="q" type="search" placeholder="Try waterproof 1200 grit" maxlength="90" list="suggestions"></label><datalist id="suggestions">{options({k: k for k in categories})}</datalist>
+{controls}<button>Find products</button><button type="reset">Clear filters</button>{status if home else ""}</form>{"" if home else status}<div id="empty" hidden>Try a different grit or remove a filter. {wa("an unlisted abrasive", "Ask on WhatsApp")}</div><p>Ranges indicate suitability. Please confirm individual grades, dimensions and stock before ordering.</p>"""
 
 
 def quotation(buyer=False):
@@ -295,7 +311,7 @@ def quotation(buyer=False):
         else ""
     )
     intro = (
-        "<div><h2>Request a quotation</h2><p>Choose a product group or describe your requirement. Other fields are optional.</p></div>"
+        f'<div><div class="eyebrow">Trade &amp; retail</div><h2>Request a quotation</h2><p>Choose a product group or describe your requirement. Other fields are optional.</p><p>Have a sample? Attach a photo of its printed backing after you open WhatsApp.</p><a class="jump" href="tel:+{phone}">{symbol("phone")} +{phone}</a></div>'
         if buyer
         else "<small>Wholesale · Retail · Dealership</small><h2>Request a quotation</h2><p>Choose a product group or describe your requirement. Other fields are optional.</p>"
     )
@@ -368,6 +384,8 @@ def symbol(key):
         "place": "M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0",
         "phone": "M5 3H9L11 8L8 11Q10 15 14 16L17 13L22 15V19Q22 22 18 21Q5 19 3 6Q3 3 5 3Z",
         "mail": "M2 5h20v14H2ZM2 6l10 8L22 6",
+        "retail": "M2 9l10-5 10 5-10 5L2 9Zm0 4 10 5 10-5M2 17l10 5 10-5",
+        "factory": "M2 21V10l7-4v5l7-4v5h6v9H2ZM18 12l1-10h2l1 10M6 16v2m5-2v2m5-2v2",
         "shop": "M4 11v10h16V11M2 9l2-6h16l2 6a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0ZM9 21v-6h6v6M7 9l1-6m4 6V3m5 6-1-6",
         "gst": "M14 2H4v20h16V8L14 2v6h6M8 12h8M8 16h5",
         "msme": "M5 9a7 7 0 1 0 14 0 7 7 0 1 0-14 0M9 9l2 2 4-4M8 15l-2 7 6-3 6 3-2-7",
@@ -388,21 +406,27 @@ def pdf_link():
 
 def showcase():
     labels = [
+        ("sanding-belts", "Sanding belts"),
         ("abrasive-cloth-rolls", "Cloth rolls"),
-        ("sanding-belts", "Belts"),
-        ("flap-wheels", "Flap wheels"),
-        ("waterproof-sandpaper", "Sheets"),
+        ("flap-discs", "Flap discs"),
+        ("velcro-sanding-discs", "Sanding discs"),
     ]
-    pins = legend = ""
-    for i, (slug, label) in enumerate(labels, 1):
-        url = path(by_slug[slug])
-        pins += f'<a href="{url}" aria-label="{i:02} {label}" class="pin pin-{i}">{i:02}</a>'
-        legend += f'<a href="{url}"><span>{i:02}</span> {label}</a>'
-    fallback = photo(
-        "h", True, "(max-width:760px) 100vw, (max-width:1600px) 56vw, 896px"
+    pins = "".join(
+        f'<a href="{path(by_slug[slug])}" aria-label="{label}" class="pin pin-{i}"><span>{label}</span></a>'
+        for i, (slug, label) in enumerate(labels, 1)
     )
-    image = f'<picture><source type="image/avif" media="(max-width: 520px)" srcset="/{mobile_plate}">{fallback}</picture>'
-    return f'<figure class="sample"><div>{image}{pins}</div><figcaption>{legend}</figcaption></figure>'
+    return f"""<figure class="sample"><div><picture>
+      <source type="image/avif" media="(max-width: 760px)" srcset="/{mobile_plate}">
+      <source media="(max-width: 760px)" srcset="/assets/images/industrial-abrasives-phone.webp">
+      <img src="/assets/images/industrial-abrasives.webp" width="2042" height="770" fetchpriority="high" alt="Abrasive rolls, a sanding belt, sheets, an orbital sanding disc and a flap disc">
+    </picture>{pins}</div></figure>"""
+
+
+def swatches():
+    return "".join(
+        f'<a href="/catalog?grit={grit}" data-grit="{grit}">P{grit}</a>'
+        for grit in [40, 80, 120, 220, 400, 600, 1000, 1200, 2000, 5000]
+    )
 
 
 def directory():
@@ -458,17 +482,29 @@ def directory():
         "non-woven-abrasives": "Non-woven abrasives",
     }
     formats = {
-        "wood-wall-sandpaper": "Plain cloth discs",
-        "flap-wheels": "Bench & spindle",
+        "waterproof-sandpaper": "Wet & dry · silicon carbide",
+        "wood-wall-sandpaper": "Wood, wall putty & plain discs",
+        "sanding-sponges": "Foam pads, film & mesh",
+        "steel-wool": "Metal fibres · ask by wool grade",
+        "emery-cloth-rolls": "Flexible cotton · dry or oil",
+        "abrasive-cloth-rolls": "Coated rolls · 25–1,350 mm wide",
         "sanding-belts": "Narrow, wide & waterproof",
-        "flap-discs": "Type 27 / 29",
+        "sanding-sleeves": "Cylindrical, conical & spiral",
+        "velcro-sanding-discs": "5, 6 & 8 inch · plain or perforated",
+        "flap-wheels": "Bench & spindle",
+        "flap-discs": "Type 27 / 29 · angle grinders",
+        "resin-fibre-discs": "4, 5 & 7 inch · heavy grinding",
+        "non-woven-abrasives": "Scuff pads & conditioning wheels",
     }
     sections = []
     for key, heading, intro, slugs in groups:
         items = ""
         for slug in slugs:
             p = by_slug[slug]
-            detail = f"<span>{e(formats[slug])}</span>" if slug in formats else ""
+            # Give the span of the group, with individual grades on the product page.
+            limits = [n for r in p["items"] for n in r["limits"]]
+            grade = f"<b>P{min(limits)}–P{max(limits)}</b>" if limits else ""
+            detail = f"{grade}<span>{e(formats[slug])}</span>"
             items += f'<li id="{p["anchor"]}"><a href="{path(p)}">{e(labels[slug])}{detail}</a>{wa(p["name"], icon=True)}</li>'
         sections.append(
             f"""<article>{photo(key, sizes="(max-width:760px) 90vw, (max-width:940px) 38vw, (max-width:1422px) 29vw, 405px")}<h3>{e(heading)}</h3><p>{e(intro)}</p><ul>{items}</ul></article>"""
@@ -482,7 +518,8 @@ def workshop():
             "Automotive refinishing",
             "waterproof-sandpaper",
             "Ultra-Fine Wet Sheet",
-            "Refine clearcoat or headlight lenses.",
+            "For fine work on clearcoat or headlight lenses, choose waterproof latex paper. For dry primer sanding, match a disc to the extraction holes on your pad.",
+            "automotive-sanding",
             "/automotive-paint-sandpaper",
             "Paint stage chart",
         ),
@@ -490,7 +527,8 @@ def workshop():
             "Metal fabrication",
             "flap-discs",
             "Flap Disc (T27 / T29)",
-            "Blend welds and edges.",
+            "For weld blending, check the grinder diameter and disc profile. For a satin finish on stainless steel, compare non-woven conditioning pads.",
+            "weld-blending",
             "/catalog?app=metal",
             "Metalworking range",
         ),
@@ -498,27 +536,31 @@ def workshop():
             "Wood & furniture",
             "wood-wall-sandpaper",
             "Stearated Wood Paper",
-            "Limit clogging on lacquer.",
+            "Use stearated paper to limit clogging on lacquer. For a moulded edge, flexible cloth follows the profile more closely than a flat block.",
+            "sanding-wood",
             "/catalog?app=wood",
             "Woodworking range",
         ),
         (
-            "Painting & wall preparation",
+            "Painting & wall prep",
             "wood-wall-sandpaper",
             "Wall Putty Sheet",
-            "Smooth putty or plaster.",
+            "For dry putty or plaster, use a flat block to keep the pressure even. Choose a finer grade for the final pass and clear dust before priming.",
+            "smoothing-plaster",
             "/daily-use-sandpaper",
             "Hand sanding guide",
         ),
     ]
     items = ""
-    for heading, slug, name, note, url, action in jobs:
+    for heading, slug, name, note, image, url, action in jobs:
         p = by_slug[slug]
         record = next(r for r in p["items"] if r["name"] == name)
         grade = e(record["grade"].replace("-", "–"))
-        items += f"""<article><h3>{e(heading)}</h3><div class="specimen">{link(path(p), name)}<strong>{grade}</strong></div>
+        items += f"""<article><img loading="lazy" src="/assets/images/{image}.webp" width="600" height="400" alt="">
+        <div><h3>{e(heading)}</h3><p>{e(note)}</p>
+        <div class="specimen">{link(path(p), name)}<strong>{grade}</strong></div>
         <small>{e(record["grain"])} / {e(record["mode"])}</small>
-        <p>{e(note)}</p>{link(url, action)}</article>"""
+        <a href="{url}">{action} {symbol("next")}</a></div></article>"""
     return items
 
 
@@ -560,7 +602,10 @@ page(
         udyam=biz["udyam"],
         directory=directory(),
         download=pdf_link(),
-        finder=finder(),
+        finder=finder(home=True),
+        swatches=swatches(),
+        retail=symbol("retail"),
+        factory=symbol("factory"),
         jobs=workshop(),
         industries=links(industries),
         disc_url=path(by_slug["velcro-sanding-discs"]),
@@ -691,8 +736,14 @@ if "--sync-root" in sys.argv:
         rel = (route.removeprefix(domain).strip("/") or "index") + ".html"
         Path(rel).parent.mkdir(exist_ok=True)
         shutil.copy(out / rel, rel)
-    for rel in ["sitemap.xml", "robots.txt", "catalogue.pdf", "assets/brand.webp"]:
+    for rel in [
+        "sitemap.xml",
+        "robots.txt",
+        "catalogue.pdf",
+        "assets/brand.webp",
+        "assets/brand-small.webp",
+        mobile_plate,
+    ]:
         shutil.copy(out / rel, rel)
-    shutil.copy(out / mobile_plate, mobile_plate)
     for image in (out / "assets/images").glob("*-[0-9]*.webp"):
         shutil.copy(image, "assets/images")

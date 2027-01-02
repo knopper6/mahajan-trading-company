@@ -1,51 +1,60 @@
 <section class="hero showroom">
   <div>
+    <div class="eyebrow">Est. 1981 <i></i> Ghaziabad, India</div>
     <h1>Sandpaper &amp; <span>Industrial Abrasives</span> Supplier in India</h1>
-    <p>Wholesale and retail supply of sanding sheets, rolls, belts and discs since 1981.</p>
+    <p>From waterproof sheets for a body shop to custom belts for a production line. Wholesale and retail supply across India.</p>
     <div class="hero__actions">
       <a class="btn" href="#quick-inquiry">Get Wholesale Prices {next}</a>
       <a class="btn outline" href="#range">Explore Products</a>
     </div>
-    <a class="jump" href="#grit-finder">{search} Find a product by grit</a>
+    <div class="shortcuts">{download}<a href="#grit-finder">{search} Find by grit</a></div>
   </div>
   {showcase}
 </section>
 
 <div class="credentials"><div class="registrations">
-  <div>{shop}<strong>Since 1981</strong><small>Family business</small></div>
+  <div>{shop}<strong>Since 1981</strong><small>Two generations in trade</small></div>
   <div>{tax}<strong>GST registered</strong><small>{gst}</small></div>
   <div>{msme}<strong>MSME registered</strong><small>{udyam}</small></div>
   <div>{truck}<strong>Pan-India supply</strong><small>From Sahibabad, UP</small></div>
+</div></div>
+
+<section id="grit-finder">
+  <div>
+    <div class="eyebrow">Product finder</div>
+    <h2>Which grit do you need?</h2>
+    <p>Select a P-grade or search by product and surface. Higher numbers mean finer grains. Swatches are illustrative.</p>
+    <a class="jump" href="/grit-guide">Read the grit guide {next}</a>
   </div>
-</div>
+  <div>
+    <div class="grades" aria-label="Grit shortcuts" role="group">{swatches}</div>
+    {finder}
+    <div id="results"></div>
+  </div>
+</section>
 
 <section id="range">
   <div class="chapter">
-    <div><h2>Our abrasives range</h2></div>
-    {download}
+    <div><div class="eyebrow">Product catalogue</div><h2>Explore our abrasives</h2></div>
+    <a href="/catalog#spec-sheet">Compare specifications {next}</a>
   </div>
+  <p class="lead">Select a product for grain, backing and size details. Use the WhatsApp icon beside it to ask for a price.</p>
   <div class="families">{directory}</div>
-  <a class="jump" href="/catalog#spec-sheet">Compare specifications</a>
-</section>
-
-<section class="panel" id="grit-finder">
-  <div><h2>Find your grit</h2>
-  <p>Higher P numbers mean finer grains.</p></div><div>
-  {finder}<div id="results"></div></div>
+  <div class="catalogue-end"><p>Need a particular grade or dimension? Confirm the specification and stock with us before ordering.</p>{download}</div>
 </section>
 
 <section class="workshop">
   <div class="chapter">
-    <div><h2>What are you working on?</h2></div>
-    <a href="/grit-guide">Grit guide</a>
+    <div><div class="eyebrow">Industries &amp; applications</div><h2>Choose by the job</h2></div>
+    <a href="#grit-finder">Search all grades {search}</a>
   </div>
   <div class="jobs">{jobs}</div>
-  <p>Test first and follow manufacturer guidance.</p>
+  <p>These ranges cover different sanding stages. Test a small area first and follow the coating or equipment manufacturer’s instructions.</p>
   <details><summary>More industries and specialist applications</summary><div class="links">{industries}</div></details>
 </section>
 
 <section class="measure">
-  <div><h2>Match the abrasive to your machine</h2>
+  <div><div class="eyebrow">Sizing guide</div><h2>Match the abrasive to your machine</h2>
     <p>Check the printed backing and measure your existing abrasive.</p>
     <a href="/catalog#technical-diagrams">All technical drawings</a>
   </div>
@@ -100,27 +109,37 @@
 </section>
 
 <section class="heritage" id="about-mahajan-traders">
-  <div class="year" aria-hidden="true">1981</div>
+  <div class="ledger">
+    <img src="/assets/images/abrasives-trade-illustration.webp" width="900" height="600" loading="lazy" alt="Illustration of an abrasives merchant’s desk with a ledger and sandpaper rolls">
+    <div aria-hidden="true">Mahajan Traders <span>Est. 1981</span></div>
+  </div>
   <div>
-
+    <div class="eyebrow">Our history</div>
     <h2>Two generations in the abrasives trade</h2>
-    <p>Late Shri Sharad Mahajan founded Mahajan Traders in 1981. Today his daughter, Bhavika Mahajan, runs the business from Sahibabad in Ghaziabad, Uttar Pradesh.</p>
-    <details><summary><h3>Why order from Mahajan Traders?</h3></summary>
-    <ul>
-      <li><b>For workshop repairs</b> — ask for assorted sheets across several grit sizes.</li>
-      <li><b>For production lines</b> — specify belt lengths, roll widths and disc hole patterns to match your machines.</li>
-      <li><b>For hardware dealers</b> — send a list by grade and pack size for a wholesale quote on rolls and cartons.</li>
-    </ul></details>
-    <a class="jump" href="/contact">Business details</a>
+    <p>Late Shri Sharad Mahajan founded Mahajan Traders in 1981. More than four decades on, his daughter Bhavika Mahajan runs the family business from Sahibabad in Ghaziabad, Uttar Pradesh.</p>
+    <p>We supply individual sheets for repairs, assorted grades for hardware counters and machine-sized abrasives for industrial production.</p>
+    <a class="jump" href="/contact">Contact &amp; registration details {next}</a>
   </div>
 </section>
 
-<section>
-  <h2>Supply across India</h2>
+<section class="buyers">
+  <div class="eyebrow">Buying from Mahajan Traders</div>
+  <h2>From a single sheet to a wholesale order</h2>
+  <div class="grid">
+    <div>{retail}<h3>Retail &amp; repair</h3><p>Matching an old sheet? Tell us the number on the backing, what you’re sanding and the finish you want. Ask about individual sheets or an assortment.</p><a href="#quick-inquiry" data-buyer="Retail">Ask for retail pricing {next}</a></div>
+    <div>{factory}<h3>Workshops &amp; factories</h3><p>Share your machine model, belt joint or disc hole pattern. List quantities by grit so we can check the right formats and dimensions together.</p><a href="#quick-inquiry" data-buyer="Wholesale">Get a bulk quote {next}</a></div>
+    <div>{shop}<h3>Dealers &amp; distributors</h3><p>For resale, send your shop name, city and the mix of sheets, rolls or cartons you need. Include pack sizes and quantities for trade pricing.</p><a href="#quick-inquiry" data-buyer="Dealership">Enquire about dealership {next}</a></div>
+  </div>
+</section>
+
+<section class="coverage">
+  <div class="eyebrow">Delivery coverage</div>
+  <h2>From Sahibabad to buyers across India</h2>
+  <p class="lead">Share your city, state and PIN code with the order list so we can check freight and dispatch options for your destination.</p>
   <div class="grid destinations">
-    <div><h3>Delhi NCR</h3><p>Ghaziabad, Noida, Delhi and Faridabad. Include your PIN code.</p><a href="#quick-inquiry">Request a local quote</a></div>
-    <div><h3>Punjab</h3><p>Ludhiana and Jalandhar fabricators can specify metal, machine and finish.</p><a href="/punjab">Punjab supply</a></div>
-    <div><h3>Jammu &amp; Kashmir</h3><p>For Srinagar woodcraft or Jammu auto refinishing, list the sanding stage and quantities by grit.</p><a href="/jammu-kashmir">J&amp;K supply</a></div>
+    <div><h3>Delhi NCR</h3><p>For Ghaziabad, Noida, Delhi and Faridabad, include the receiving address and the quantity per pack.</p><a href="#quick-inquiry">Request a local quote {next}</a></div>
+    <div><h3>Punjab</h3><p>For fabrication in Ludhiana and Jalandhar, specify the metal, the machine and the finish required.</p><a href="/punjab">Punjab supply {next}</a></div>
+    <div><h3>Jammu &amp; Kashmir</h3><p>For Srinagar woodcraft or Jammu auto refinishing, list the sanding stage and quantities by grit.</p><a href="/jammu-kashmir">J&amp;K supply {next}</a></div>
   </div>
 </section>
 {quoteform}

@@ -95,6 +95,14 @@ with sync_playwright() as w:
                         rect.top>=frame.top && rect.bottom<=frame.bottom
             })
         }"""), width
+        assert p.evaluate("""() => {
+          const rect = selector => document.querySelector(selector).getBoundingClientRect()
+          const label = rect("#finder .wide"), count = rect("#count")
+          return count.top >= label.bottom && [...document.querySelectorAll(".pin")].every(pin=>{
+            const box=pin.getBoundingClientRect()
+            return document.elementFromPoint(box.left+box.width/2,box.top+box.height/2)?.closest("a") === pin
+          })
+        }"""), width
     assert p.locator(".families [aria-label^='WhatsApp quote for']").count() == 13
     product_paths = {x for x in urls if x.startswith("/products/")}
     assert (
@@ -117,8 +125,30 @@ with sync_playwright() as w:
     assert p.locator("#results a").count() == 3
     p.click("#finder [type=reset]")
     p.wait_for_selector("#results a", state="detached")
+    for width in (320, 1440):
+        p.set_viewport_size({"width": width, "height": 900})
+        p.fill("#finder [name=q]", "waterproof 600 grit")
+        p.click('[data-grit="1200"]')
+        assert p.input_value("#finder [name=q]") == "waterproof"
+        assert p.input_value("#finder [name=grit]") == "1200"
+        assert p.locator("#results a").count() == 1
+        assert "P800–P5000" in p.locator("#results small").inner_text()
+        p.click(".refine summary")
+        p.select_option("#finder [name=app]", "auto")
+        assert "1 specification" in p.locator("#count").inner_text()
+        p.click(".refine summary")
+        p.click('[data-grit="40"]')
+        assert p.is_visible("#empty")
+        p.click("#finder [type=reset]")
+        p.wait_for_selector("#empty", state="hidden")
+        assert not p.locator(".grades [aria-current]").count()
+        assert (
+            p.locator("#count").inner_text() == "13 product groups · 29 specifications"
+        )
     p.evaluate("window.open=url=>window.draft=url")
-    p.select_option('#quote [name="Enquiry type"]', "Dealership")
+    for buyer in ("Retail", "Wholesale", "Dealership"):
+        p.click(f'[data-buyer="{buyer}"]')
+        assert p.input_value('#quote [name="Enquiry type"]') == buyer
     p.select_option("#quote [name=Category]", "sanding-belts")
     p.click("#quote button")
     message = parse_qs(urlsplit(p.evaluate("window.draft")).query)["text"][0]
