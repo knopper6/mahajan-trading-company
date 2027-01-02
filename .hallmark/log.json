@@ -1,5 +1,28 @@
 [
   {
+    "shape": "Catalogue",
+    "theme": "Formwork",
+    "axes": "light/display-condensed/warm",
+    "hero": "poster",
+    "nav": "masthead",
+    "footer": "directory",
+    "imagery": "original photographs",
+    "photos": [
+      "hero-abrasives",
+      "cat-daily-wood",
+      "cat-industrial-rolls",
+      "cat-wheels-discs"
+    ],
+    "entry": "homepage",
+    "fingerprint": "9f3e9030",
+    "sections": 11,
+    "signature": "Angled sample plate with linked product markers",
+    "waived": [
+      "59"
+    ],
+    "prompt": "Mahajan Traders homepage visual redesign"
+  },
+  {
     "date": "2027-01-01",
     "macrostructure": "Catalogue",
     "theme": "Almanac",

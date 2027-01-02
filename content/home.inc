@@ -1,53 +1,53 @@
 <section class="hero showroom">
   <div>
-    <small>Established in 1981 · Ghaziabad, India</small>
     <h1>Sandpaper &amp; <span>Industrial Abrasives</span> Supplier in India</h1>
-    <p>We supply waterproof sheets for body shops, cloth rolls for workshops and wide belts for plywood mills. Wholesale and retail orders across India.</p>
+    <p>Wholesale and retail supply of sanding sheets, rolls, belts and discs since 1981.</p>
     <div class="hero__actions">
-      <a class="btn" href="#quick-inquiry">Get Wholesale Prices</a>
-      <a class="btn outline" href="#range">Explore Products ↓</a>
+      <a class="btn" href="#quick-inquiry">Get Wholesale Prices {next}</a>
+      <a class="btn outline" href="#range">Explore Products</a>
     </div>
-    <a class="jump" href="#grit-finder">Already know your grit? <b>Find a match →</b></a>
+    <a class="jump" href="#grit-finder">{search} Find a product by grit</a>
   </div>
   {showcase}
 </section>
 
-<div class="credentials">
-  <div><small>Family business</small><strong>Since 1981</strong></div>
-  <div><small>GST registered</small><strong>{gst}</strong></div>
-  <div><small>MSME registered</small><strong>{udyam}</strong></div>
-  <div><small>Pan-India supply</small><strong>From Sahibabad, UP</strong></div>
+<div class="credentials"><div class="registrations">
+  <div>{shop}<strong>Since 1981</strong><small>Family business</small></div>
+  <div>{tax}<strong>GST registered</strong><small>{gst}</small></div>
+  <div>{msme}<strong>MSME registered</strong><small>{udyam}</small></div>
+  <div>{truck}<strong>Pan-India supply</strong><small>From Sahibabad, UP</small></div>
+  </div>
 </div>
 
 <section id="range">
   <div class="chapter">
-    <div><small>01 / Product directory</small><h2>Browse the abrasives range</h2></div>
+    <div><h2>Our abrasives range</h2></div>
     {download}
   </div>
   <div class="families">{directory}</div>
-  <a class="jump" href="/catalog#spec-sheet">Compare all formats, backings and grades →</a>
+  <a class="jump" href="/catalog#spec-sheet">Compare specifications</a>
 </section>
 
 <section class="panel" id="grit-finder">
-  <small>02 / Product finder</small><h2>Find a grit for your application</h2>
-  <p>Enter a grade such as P1000 or combine it with a material, backing or product type. Higher P numbers mean finer grains.</p>
-  {finder}<div id="results"></div>
+  <div><h2>Find your grit</h2>
+  <p>Higher P numbers mean finer grains.</p></div><div>
+  {finder}<div id="results"></div></div>
 </section>
 
 <section class="workshop">
   <div class="chapter">
-    <div><small>03 / Workshop guide</small><h2>What are you working on?</h2></div>
-    <a href="/grit-guide">Read the grit guide →</a>
+    <div><h2>What are you working on?</h2></div>
+    <a href="/grit-guide">Grit guide</a>
   </div>
   <div class="jobs">{jobs}</div>
-  <p>Use these ranges as a starting point. Test a small area and follow the coating and machine manufacturers’ guidance.</p>
+  <p>Test first and follow manufacturer guidance.</p>
   <details><summary>More industries and specialist applications</summary><div class="links">{industries}</div></details>
 </section>
 
 <section class="measure">
-  <div><small>04 / Ordering by size</small><h2>Match the abrasive to your machine</h2>
-    <p>Two discs of the same diameter can have different hole patterns. A belt needs its full loop length. Check the markings on the back of your existing abrasive before requesting a price.</p>
-    <a href="/catalog#technical-diagrams">View the full technical drawings →</a>
+  <div><h2>Match the abrasive to your machine</h2>
+    <p>Check the printed backing and measure your existing abrasive.</p>
+    <a href="/catalog#technical-diagrams">All technical drawings</a>
   </div>
   <fieldset>
     <legend>Choose a format for measuring instructions</legend>
@@ -68,8 +68,8 @@
         <text x="195" y="38">Hole pattern</text><text x="195" y="131">Diameter</text>
       </svg>
       <h3>Diameter and hole pattern</h3>
-      <p>Measure across the centre. Count the dust extraction holes and specify hook-and-loop or adhesive backing. Our orbital disc range includes 5, 6 and 8-inch sizes. Confirm the hole pattern for your pad.</p>
-      <a href="{disc_url}">Check sanding disc formats →</a>
+      <p>Measure across the centre. Count the holes and check for hook-and-loop or adhesive backing. Orbital sizes include 5, 6 and 8 inches.</p>
+      <a href="{disc_url}">Disc formats</a>
     </div>
     <div class="diagram belt">
       <svg viewBox="0 0 350 155" aria-hidden="true">
@@ -82,7 +82,7 @@
       </svg>
       <h3>Width × full loop length</h3>
       <p>Measure the width across the belt. Mark the back, then roll the belt through one full turn along a tape measure. Ask about custom lengths and wide belts up to 1,350 mm. Include the joint type if known.</p>
-      <a href="{belt_url}">Compare belt backings →</a>
+      <a href="{belt_url}">Compare belt backings</a>
     </div>
     <div class="diagram roll">
       <svg viewBox="0 0 350 155" aria-hidden="true">
@@ -94,7 +94,7 @@
       </svg>
       <h3>Roll width and length</h3>
       <p>Measure the strip from edge to edge in millimetres. Give the length per roll in metres, the number of rolls and the grit. Our coated cloth rolls range from 25 to 1,350 mm wide. Confirm the width for your grit.</p>
-      <a href="{roll_url}">See abrasive cloth rolls →</a>
+      <a href="{roll_url}">See abrasive cloth rolls</a>
     </div>
   </fieldset>
 </section>
@@ -102,26 +102,26 @@
 <section class="heritage" id="about-mahajan-traders">
   <div class="year" aria-hidden="true">1981</div>
   <div>
-    <small>05 / Mahajan Traders</small>
+
     <h2>Two generations in the abrasives trade</h2>
     <p>Late Shri Sharad Mahajan founded Mahajan Traders in 1981. Today his daughter, Bhavika Mahajan, runs the business from Sahibabad in Ghaziabad, Uttar Pradesh.</p>
-    <h3>Why order from Mahajan Traders?</h3>
+    <details><summary><h3>Why order from Mahajan Traders?</h3></summary>
     <ul>
       <li><b>For workshop repairs</b> — ask for assorted sheets across several grit sizes.</li>
       <li><b>For production lines</b> — specify belt lengths, roll widths and disc hole patterns to match your machines.</li>
       <li><b>For hardware dealers</b> — send a list by grade and pack size for a wholesale quote on rolls and cartons.</li>
-    </ul>
-    <a href="/contact">Registered address and business details →</a>
+    </ul></details>
+    <a class="jump" href="/contact">Business details</a>
   </div>
 </section>
 
 <section>
-  <small>06 / Dispatch from Ghaziabad</small><h2>Supply across India</h2>
+  <h2>Supply across India</h2>
   <div class="grid destinations">
-    <div><h3>Delhi NCR</h3><p>For workshops and trade counters in Ghaziabad, Noida, Delhi and Faridabad, share your delivery locality and PIN code with your order list.</p><a href="#quick-inquiry">Request a local quote →</a></div>
-    <div><h3>Punjab</h3><p>Ordering for a tool or fabrication unit in Ludhiana or Jalandhar? Include the metal, machine size and finish you need.</p><a href="/punjab">Explore supply to Punjab →</a></div>
-    <div><h3>Jammu &amp; Kashmir</h3><p>For woodcraft in Srinagar or automotive refinishing in Jammu, tell us the sanding stage and list quantities by grit.</p><a href="/jammu-kashmir">Explore supply to J&amp;K →</a></div>
+    <div><h3>Delhi NCR</h3><p>Ghaziabad, Noida, Delhi and Faridabad. Include your PIN code.</p><a href="#quick-inquiry">Request a local quote</a></div>
+    <div><h3>Punjab</h3><p>Ludhiana and Jalandhar fabricators can specify metal, machine and finish.</p><a href="/punjab">Punjab supply</a></div>
+    <div><h3>Jammu &amp; Kashmir</h3><p>For Srinagar woodcraft or Jammu auto refinishing, list the sanding stage and quantities by grit.</p><a href="/jammu-kashmir">J&amp;K supply</a></div>
   </div>
 </section>
 {quoteform}
-<section>{faq}</section>
+<section class="faqs">{faq}</section>
