@@ -1,5 +1,28 @@
 [
   {
+    "anchor": "p36-sheets",
+    "slug": "p36-sandpaper-sheets",
+    "name": "P36 Sandpaper Sheets",
+    "description": "Our best-selling sandpaper sheets in coarse P36 grit. We supply defence and ammunition manufacturers, industrial workshops and trade buyers across India. Ask for the sheet size, pack quantity and current price.",
+    "image": "s",
+    "items": [
+      {
+        "name": "P36 Sandpaper Sheets",
+        "use": "Coarse surface preparation",
+        "grain": "Confirm with us",
+        "backing": "Confirm with us",
+        "mode": "Confirm first",
+        "grade": "P36",
+        "note": "Specify sheet dimensions and quantity. Confirm suitability against your purchasing specification.",
+        "app": "defence",
+        "limits": [],
+        "grades": [
+          36
+        ]
+      }
+    ]
+  },
+  {
     "anchor": "waterproof-sheets",
     "slug": "waterproof-sandpaper",
     "name": "Waterproof Wet & Dry Sandpaper",

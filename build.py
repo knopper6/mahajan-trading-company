@@ -30,6 +30,7 @@ for f in [
     shutil.copy(f, out)
 pdf(data, biz, out / "catalogue.pdf")
 images = dict(
+    s="coarse-sandpaper-sheets",
     h="hero-abrasives",
     a="cat-auto-paint",
     r="cat-industrial-rolls",
@@ -37,6 +38,7 @@ images = dict(
     d="cat-daily-wood",
 )
 alts = dict(
+    s="Illustration of stacked coarse sandpaper sheets",
     h="Abrasive rolls, sanding belts, sheets and a radial flap wheel",
     a="Sanding belts and flap wheel on a workshop bench",
     r="Close view of coated abrasive rolls",
@@ -107,6 +109,7 @@ mail = link("mailto:" + email, email)
 download = '<a href="/catalogue.pdf" download>Download Product Catalogue ↓</a>'
 products = {p["name"]: path(p) for p in data}
 industries = {
+    "Defence & Ammunition Manufacturing": "/#defence-industry",
     "Automotive Refinishing": "/automotive-paint-sandpaper",
     "Woodworking & Furniture": "/catalog?app=wood",
     "Metal Fabrication": "/catalog?app=metal",
@@ -268,6 +271,7 @@ categories = {p["name"]: p["slug"] for p in data}
 apps = dict(
     zip(
         [
+            "Defence & ammunition manufacturing",
             "Automotive",
             "Metal working & engineering",
             "Woodworking",
@@ -277,7 +281,17 @@ apps = dict(
             "Glass & stone",
             "Licensed firearm care",
         ],
-        ["auto", "metal", "wood", "hand", "bathroom", "leather", "glass", "firearm"],
+        [
+            "defence",
+            "auto",
+            "metal",
+            "wood",
+            "hand",
+            "bathroom",
+            "leather",
+            "glass",
+            "firearm",
+        ],
     )
 )
 
@@ -315,8 +329,9 @@ def quotation(buyer=False):
         if buyer
         else "<small>Wholesale · Retail · Dealership</small><h2>Request a quotation</h2><p>Choose a product group or describe your requirement. Other fields are optional.</p>"
     )
+    sheet = by_slug["p36-sandpaper-sheets"]
     return f'''<section id="quick-inquiry">{intro}
-<form method="dialog" id="quote" data-phone="{phone}" data-email="{email}">
+<form method="dialog" id="quote" data-sheet="{sheet["slug"]}" data-grade="{sheet["items"][0]["grade"]}" data-phone="{phone}" data-email="{email}">
 {select("Category", "Product group", categories, "Help me choose")}
 <label>Specific product<input name="Product" list="formats" maxlength="100"></label><datalist id="formats">{options({r["name"]: r["name"] for p in data for r in p["items"]})}</datalist>
 <label>Required grit<input name="Grit" placeholder="P600" maxlength="50"></label>
@@ -355,7 +370,12 @@ def table(groups):
                 f'<td data-label="{label}">{link(path(p), r[k]) if k == "name" else e(r[k])}</td>'
                 for k, label in cols.items()
             )
-            rows += f'''<tr data-group="{p["slug"]}" data-index="{i}">{cells}<td data-label="Quote">{wa(r["name"] + " · " + r["grade"], "WhatsApp")}</td></tr>'''
+            quote_name = (
+                r["name"]
+                if r["grade"] in r["name"].split()
+                else r["name"] + " · " + r["grade"]
+            )
+            rows += f'''<tr data-group="{p["slug"]}" data-index="{i}">{cells}<td data-label="Quote">{wa(quote_name, "WhatsApp")}</td></tr>'''
     return (
         "<table><thead><tr>"
         + "".join("<th>" + x + "</th>" for x in [*cols.values(), "Quote"])
@@ -425,7 +445,7 @@ def showcase():
 def swatches():
     return "".join(
         f'<a href="/catalog?grit={grit}" data-grit="{grit}">P{grit}</a>'
-        for grit in [40, 80, 120, 220, 400, 600, 1000, 1200, 2000, 5000]
+        for grit in [36, 40, 80, 120, 220, 320, 400, 600, 1000, 1200, 2000, 5000]
     )
 
 
@@ -434,8 +454,9 @@ def directory():
         (
             "d",
             "Sheets & hand finishing",
-            "Wood, putty and paint",
+            "Coarse sheets to fine finishing",
             [
+                "p36-sandpaper-sheets",
                 "waterproof-sandpaper",
                 "wood-wall-sandpaper",
                 "sanding-sponges",
@@ -467,6 +488,7 @@ def directory():
         ),
     ]
     labels = {
+        "p36-sandpaper-sheets": "Coarse sandpaper sheets",
         "waterproof-sandpaper": "Waterproof sandpaper",
         "wood-wall-sandpaper": "Wood & wall sheets",
         "sanding-sponges": "Sponges, film & mesh",
@@ -482,6 +504,7 @@ def directory():
         "non-woven-abrasives": "Non-woven abrasives",
     }
     formats = {
+        "p36-sandpaper-sheets": "Our best seller · coarse grit",
         "waterproof-sandpaper": "Wet & dry · silicon carbide",
         "wood-wall-sandpaper": "Wood, wall putty & plain discs",
         "sanding-sponges": "Foam pads, film & mesh",
@@ -504,6 +527,8 @@ def directory():
             # Give the span of the group, with individual grades on the product page.
             limits = [n for r in p["items"] for n in r["limits"]]
             grade = f"<b>P{min(limits)}–P{max(limits)}</b>" if limits else ""
+            if len(p["items"]) == 1 and p["items"][0]["grades"]:
+                grade = f"<b>{e(p['items'][0]['grade'])}</b>"
             detail = f"{grade}<span>{e(formats[slug])}</span>"
             items += f'<li id="{p["anchor"]}"><a href="{path(p)}">{e(labels[slug])}{detail}</a>{wa(p["name"], icon=True)}</li>'
         sections.append(
@@ -564,7 +589,12 @@ def workshop():
     return items
 
 
+best_seller = by_slug["p36-sandpaper-sheets"]
 home_faq = [
+    (
+        "Can I request a bulk quote for P36 sheets?",
+        "Yes. Select P36 sandpaper sheets and tell us the sheet dimensions, quantity and delivery city. Include any required grain, backing or pack size so we can confirm the specification and price.",
+    ),
     (
         "How do I get trade rates?",
         "List each format, size and grit with the quantity required. For resale, include your shop name, delivery PIN code and whether you need assorted packs, full rolls or cartons.",
@@ -589,9 +619,16 @@ home_faq = [
 page(
     "/",
     "Sandpaper & Abrasives Supplier in India | Mahajan Traders",
-    "Buy waterproof sandpaper, emery rolls, sanding belts, Velcro discs and industrial abrasives from Mahajan Traders. Established in 1981. Pan-India supply.",
+    "Request prices for P36 sandpaper sheets, emery rolls, belts and discs. Established in 1981, Mahajan Traders supplies industrial buyers across India.",
     fragment("home").format(
         showcase=showcase(),
+        sheet_url=path(best_seller),
+        sheet_name=e(best_seller["name"]),
+        sheet_slug=best_seller["slug"],
+        sheet_photo=photo(
+            best_seller["image"],
+            sizes="(max-width:760px) 90vw, (max-width:1440px) 40vw, 560px",
+        ),
         next=symbol("next"),
         search=symbol("search"),
         shop=symbol("shop"),
@@ -629,44 +666,112 @@ page(
     f"""<h1>Contact Mahajan Traders</h1><p>{call} · {mail} · {download}</p>{quotation()}<section><h2>Registered office &amp; dispatch</h2><p>{link("https://maps.google.com/?q=" + quote(address), address)}</p>Proprietor · Bhavika Mahajan<br>GSTIN (Regular) · {biz["gst"]} · Registered 8 June 2019 (current unit)<br>Udyam (MSME, Micro) · {biz["udyam"]} · NIC 47522</section>"""
     + fragment("coverage"),
 )
-tips = [
-    "Tell us the surface and whether you are levelling primer or refining clearcoat. Confirm the wet sanding grade before use.",
-    "Specify sheet or roll, width and whether the workpiece has curved edges.",
-    "Include roll width, required length, grain and the machine or hand operation.",
-    "Measure belt width and full loop length. Include the joint type and wet or dry operation.",
-    "Check the diameter, hole pattern and whether your pad takes hook and loop or adhesive discs.",
-    "Specify bench or spindle mounting, wheel diameter, face width and bore or shaft size.",
-    "Include grinder size and the Type 27 or Type 29 profile marked on the existing disc.",
-    "Include diameter, centre hole and the metal you intend to grind.",
-    "Distinguish bare wood, lacquer, wall putty and plaster. Tell us whether you need sheets or discs.",
-    "Measure diameter and working length. Include whether the holder is cylindrical or tapered.",
-    "Describe the target finish and give the current pad colour or grade. Pad grades are separate from P-grits.",
-    "Specify foam, film or mesh, the contact area and the number of abrasive sides for a sponge.",
-    "Quote the wool number on the pack, including any leading zeros. It is a separate scale from P-grit.",
-]
-related = [
-    (4, 11),
-    (2, 9),
-    (1, 3),
-    (2, 9),
-    (0, 8),
-    (6, 10),
-    (5, 7),
-    (6, 3),
-    (4, 11),
-    (3, 5),
-    (5, 12),
-    (0, 10),
-    (10, 1),
-]
-for p, tip, pair in zip(data, tips, related, strict=True):
+product_guidance = {
+    "p36-sandpaper-sheets": [
+        "Give the sheet width and length, quantity and delivery PIN code. If your purchase order specifies grain, backing or use with water, confirm these details before ordering.",
+        ["waterproof-sandpaper", "wood-wall-sandpaper"],
+    ],
+    "waterproof-sandpaper": [
+        "Tell us the surface and whether you are levelling primer or refining clearcoat. Confirm the wet sanding grade before use.",
+        ["velcro-sanding-discs", "sanding-sponges"],
+    ],
+    "emery-cloth-rolls": [
+        "Specify sheet or roll, width and whether the workpiece has curved edges.",
+        ["abrasive-cloth-rolls", "sanding-sleeves"],
+    ],
+    "abrasive-cloth-rolls": [
+        "Include roll width, required length, grain and the machine or hand operation.",
+        ["emery-cloth-rolls", "sanding-belts"],
+    ],
+    "sanding-belts": [
+        "Measure belt width and full loop length. Include the joint type and wet or dry operation.",
+        ["abrasive-cloth-rolls", "sanding-sleeves"],
+    ],
+    "velcro-sanding-discs": [
+        "Check the diameter, hole pattern and whether your pad takes hook and loop or adhesive discs.",
+        ["waterproof-sandpaper", "wood-wall-sandpaper"],
+    ],
+    "flap-wheels": [
+        "Specify bench or spindle mounting, wheel diameter, face width and bore or shaft size.",
+        ["flap-discs", "non-woven-abrasives"],
+    ],
+    "flap-discs": [
+        "Include grinder size and the Type 27 or Type 29 profile marked on the existing disc.",
+        ["flap-wheels", "resin-fibre-discs"],
+    ],
+    "resin-fibre-discs": [
+        "Include diameter, centre hole and the metal you intend to grind.",
+        ["flap-discs", "sanding-belts"],
+    ],
+    "wood-wall-sandpaper": [
+        "Distinguish bare wood, lacquer, wall putty and plaster. Tell us whether you need sheets or discs.",
+        ["velcro-sanding-discs", "sanding-sponges"],
+    ],
+    "sanding-sleeves": [
+        "Measure diameter and working length. Include whether the holder is cylindrical or tapered.",
+        ["sanding-belts", "flap-wheels"],
+    ],
+    "non-woven-abrasives": [
+        "Describe the target finish and give the current pad colour or grade. Pad grades are separate from P-grits.",
+        ["flap-wheels", "steel-wool"],
+    ],
+    "sanding-sponges": [
+        "Specify foam, film or mesh, the contact area and the number of abrasive sides for a sponge.",
+        ["waterproof-sandpaper", "non-woven-abrasives"],
+    ],
+    "steel-wool": [
+        "Quote the wool number on the pack, including any leading zeros. It is a separate scale from P-grit.",
+        ["non-woven-abrasives", "emery-cloth-rolls"],
+    ],
+}
+for p in data:
+    tip, pair = product_guidance[p["slug"]]
     name = p["name"]
-    body = f"""<section class="hero"><div><small>Product specifications</small><h1>{e(name)}</h1><p>{e(p["description"])}</p>{wa(name)} {link("/contact?category=" + p["slug"] + "#quick-inquiry", "Detailed quote", "btn outline")}<p>{call} · {mail}</p></div><figure>{photo(p["image"], True)}<figcaption>From our abrasives range · {alts[p["image"]]}</figcaption></figure></section><section><h2>Grades &amp; applications by industry</h2><p>These are reference ranges. Confirm the exact size, grade and availability before ordering.</p>{table([p])}<p><a href="/catalog#technical-diagrams">Dimensions and technical diagrams →</a></p></section>
-<section>{faq([("What should I specify when ordering " + name.lower() + "?", tip)])}</section><section><h2>Related products</h2><div class="links">{links({data[j]["name"]: path(data[j]) for j in pair})}</div></section>"""
+    featured = p is best_seller
+    label = "Our best seller" if featured else "Product specifications"
+    caption = (
+        "Illustrative image. Confirm the exact sheet and pack with us."
+        if featured
+        else "From our abrasives range · " + alts[p["image"]]
+    )
+    specs = (
+        "Sheet specifications" if featured else "Grades &amp; applications by industry"
+    )
+    intro = (
+        "A P-grade describes grain size. Two sheets marked P36 can have different backings and abrasive materials."
+        if featured
+        else "These are reference ranges. Confirm the exact size, grade and availability before ordering."
+    )
+    specifications = table([p])
+    if featured:
+        sheet = p["items"][0]
+        specifications = f"""<table><thead><tr><th>Grade</th><th>Format</th><th>For a quote</th><th>Confirm before ordering</th></tr></thead>
+        <tbody><tr><td data-label="Grade">{e(sheet["grade"])}</td><td data-label="Format">Sandpaper sheets</td>
+        <td data-label="For a quote">Width × length, number of sheets and delivery PIN code</td>
+        <td data-label="Confirm before ordering">Grain, backing, wet or dry compatibility, pack size and availability</td></tr></tbody></table>"""
+    questions = [
+        (
+            "What should I specify when ordering "
+            + (name if featured else name.lower())
+            + "?",
+            tip,
+        )
+    ]
+    if featured:
+        questions.append(
+            (
+                "Is P36 suitable for routine firearm cleaning?",
+                "P36 is a coarse abrasive that can damage finished surfaces. For cleaning and maintenance, follow the firearm manufacturer’s instructions and consult a licensed gunsmith.",
+            )
+        )
+    body = f"""<section class="hero"><div><small>{label}</small><h1>{e(name)}</h1><p>{e(p["description"])}</p>{wa(name)} {link("/contact?category=" + p["slug"] + "#quick-inquiry", "Detailed quote", "btn outline")}<p>{call} · {mail}</p></div><figure>{photo(p["image"], True)}<figcaption>{caption}</figcaption></figure></section><section><h2>{specs}</h2><p>{intro}</p>{specifications}<p><a href="/catalog#technical-diagrams">Dimensions and technical diagrams →</a></p></section>
+<section>{faq(questions)}</section><section><h2>Related products</h2><div class="links">{links({by_slug[j]["name"]: path(by_slug[j]) for j in pair})}</div></section>"""
     page(
         path(p),
         name + " | Mahajan Traders",
-        f"Compare {name.lower()} for your workshop. {tip}",
+        "Request a P36 sandpaper sheets quote from Mahajan Traders in Ghaziabad. Specify sheet size, quantity and destination for wholesale supply across India."
+        if featured
+        else f"Compare {name.lower()} for your workshop. {tip}",
         body,
         p,
     )
@@ -710,9 +815,9 @@ page(
     "/grit-guide",
     "Sandpaper Grit Chart & Knowledge Centre | Mahajan Traders",
     "Learn to compare P-grits, wet sanding sheets and abrasive backings for automotive refinishing, woodworking and metal fabrication.",
-    f"""<small>Knowledge Centre</small><h1>Sandpaper grit guide</h1><p>Higher P numbers mean finer abrasive grains. Start with the least aggressive grade that removes the defect. Test on scrap and inspect the scratch pattern before changing grades.</p><section><h2>Grit chart by task</h2>{table([data[i] for i in (0, 3, 8)])}</section>
+    f"""<small>Knowledge Centre</small><h1>Sandpaper grit guide</h1><p>Higher P numbers mean finer abrasive grains. Start with the least aggressive grade that removes the defect. Test on scrap and inspect the scratch pattern before changing grades.</p><section><h2>Grit chart by task</h2>{table([by_slug[key] for key in ("p36-sandpaper-sheets", "waterproof-sandpaper", "sanding-belts", "wood-wall-sandpaper")])}</section>
 <section><h2>Choosing a backing</h2><p>Flexible cloth follows curves. Paper works well on flat surfaces. For wet sanding, check the waterproof rating of the backing and use equipment rated for wet work.</p>
-<div class="links">{links({"Waterproof sandpaper": path(data[0]), "Automotive sanding": "/automotive-paint-sandpaper", "Woodworking and home repairs": "/daily-use-sandpaper", "Industrial abrasives and belt joints": "/catalog#technical-diagrams"})}</div></section>""",
+<div class="links">{links({"Waterproof sandpaper": path(by_slug["waterproof-sandpaper"]), "Automotive sanding": "/automotive-paint-sandpaper", "Woodworking and home repairs": "/daily-use-sandpaper", "Industrial abrasives and belt joints": "/catalog#technical-diagrams"})}</div></section>""",
 )
 (out / "sitemap.xml").write_text(
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'

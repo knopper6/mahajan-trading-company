@@ -262,6 +262,13 @@ main details:not([open]) > :not(summary) {
   font-size: clamp(16px, 1.33vw, 21px);
   line-height: 1.5;
 }
+.showroom p a {
+  color: var(--copper);
+  font-weight: 650;
+}
+.showroom p a:hover {
+  color: var(--paper);
+}
 .showroom .btn {
   min-height: 52px;
   background: #be3f19;
@@ -452,6 +459,67 @@ main > section:not(.showroom) {
   padding-block: var(--space);
   border: 0;
 }
+main .featured-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.13fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 76px);
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(36px, 3.6vw, 60px);
+}
+.sheet-art {
+  position: relative;
+}
+.sheet-art img {
+  width: 100%;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+}
+.sheet-art span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font: 600 clamp(36px, 4.8vw, 72px)/1 var(--font-display);
+  color: var(--paper);
+  background: var(--ink);
+  padding: 0.2em 0.42em 0.28em;
+  border-left: 6px solid var(--hot);
+}
+.featured-sheet h2 {
+  margin-bottom: 16px;
+}
+.featured-sheet h3 {
+  font: 650 clamp(18px, 1.45vw, 22px)/1.35 var(--font-body);
+  letter-spacing: -0.015em;
+}
+.featured-sheet p {
+  color: var(--muted);
+  margin: 10px 0 20px;
+  max-width: 60ch;
+}
+.featured-sheet .hero__actions {
+  gap: 8px 24px;
+}
+@media (max-width: 760px) {
+  main .featured-sheet {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .sheet-art img {
+    aspect-ratio: 2.15;
+  }
+  .featured-sheet .hero__actions {
+    gap: 8px 16px;
+  }
+  .featured-sheet .jump {
+    font-size: 14px;
+  }
+}
+@media (max-width: 560px) {
+  .grades[role="group"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 main #grit-finder {
   display: grid;
   grid-template-columns: 1fr 2.15fr;
@@ -474,7 +542,7 @@ main #grit-finder {
 }
 .grades {
   display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 5px;
   margin-bottom: 16px;
 }
@@ -517,22 +585,30 @@ main #grit-finder {
   background-size: 64px;
 }
 .grades a:nth-child(6):before {
+  background-color: #bd905e;
+  background-size: 62px;
+}
+.grades a:nth-child(7):before {
+  background-color: #ad906e;
+  background-size: 60px;
+}
+.grades a:nth-child(8):before {
   background-color: #977d66;
   background-size: 58px;
 }
-.grades a:nth-child(7):before {
+.grades a:nth-child(9):before {
   background-color: #77675a;
   background-size: 50px;
 }
-.grades a:nth-child(8):before {
+.grades a:nth-child(10):before {
   background-color: #615953;
   background-size: 46px;
 }
-.grades a:nth-child(9):before {
+.grades a:nth-child(11):before {
   background-color: #403d39;
   background-size: 40px;
 }
-.grades a:nth-child(10):before {
+.grades a:nth-child(12):before {
   background-color: #252421;
   background-size: 32px;
 }
@@ -1410,7 +1486,7 @@ footer .grid p br {
     grid-column: 1/-1;
   }
   .grades {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   #finder {
     grid-template-columns: 1fr auto;

@@ -2,7 +2,7 @@
   <div>
     <div class="eyebrow">Est. 1981 <i></i> Ghaziabad, India</div>
     <h1>Sandpaper &amp; <span>Industrial Abrasives</span> Supplier in India</h1>
-    <p>From waterproof sheets for a body shop to custom belts for a production line. Wholesale and retail supply across India.</p>
+    <p><a href="{sheet_url}">P36 sandpaper sheets</a> are our best seller. We supply defence and ammunition manufacturers, workshops and dealers across India.</p>
     <div class="hero__actions">
       <a class="btn" href="#quick-inquiry">Get Wholesale Prices {next}</a>
       <a class="btn outline" href="#range">Explore Products</a>
@@ -18,6 +18,23 @@
   <div>{msme}<strong>MSME registered</strong><small>{udyam}</small></div>
   <div>{truck}<strong>Pan-India supply</strong><small>From Sahibabad, UP</small></div>
 </div></div>
+
+<section id="defence-industry" class="featured-sheet">
+  <div class="sheet-art">
+    {sheet_photo}
+    <span aria-hidden="true">P36</span>
+  </div>
+  <div>
+    <div class="eyebrow">Our best seller</div>
+    <h2>{sheet_name}</h2>
+    <h3>Supply for defence &amp; ammunition manufacturers</h3>
+    <p>Ordering coarse P36 sheets for your workshop or factory? Send the sheet size, quantity and delivery PIN code. We’ll confirm the backing, grain, pack size and price against your requirements.</p>
+    <div class="hero__actions">
+      <a href="#quick-inquiry" class="btn" data-quote-sheet="{sheet_slug}">Get P36 pricing {next}</a>
+      <a href="{sheet_url}" class="jump">View sheet details {next}</a>
+    </div>
+  </div>
+</section>
 
 <section id="grit-finder">
   <div>

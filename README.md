@@ -23,7 +23,7 @@ Supplying all types of sandpaper-daily-use sheets, emery cloth, waterproof wet/d
 
 Cloudflare Pages can continue serving the committed root without a build command. The Python generator runs at authoring time. Pages are plain HTML, CSS and native JS modules. Do not edit generated HTML directly.
 
-- Edit business.json for contact information and products.json for the 13 groups and 29 format/application records. The original 24 application rows remain. The five additional records express ranges already published in the group descriptions. Limits are inclusive. Use grades for an explicit list when verified. Neither field represents stock.
+- Edit business.json for contact information and products.json for the 14 groups and 30 format/application records. The original 24 application rows remain. Five additional records express ranges already published in group descriptions. P36 sandpaper sheets use a seller-confirmed exact grade. Sheet dimensions, backing, grain and wet or dry compatibility require confirmation. Limits are inclusive. Use grades for an explicit list when verified. Neither field represents stock.
 - Edit content/*.inc for specialist guides, region pages and technical charts. Edit build.py for templates, navigation, structured data and metadata, catalogue.py for the PDF and app.mjs, search.mjs and styles.css for browser behaviour.
 - The root keeps clean URLs, old catalogue fragments and all redirects from _redirects. The custom 404 relies on Cloudflare Pages' 404.html handling. In a fresh checkout use Python 3.12 and Node 24.
 

@@ -75,3 +75,32 @@ test("every product suggestion finds its group", () => {
       p.name,
     );
 });
+
+test("P36 sheets are listed before broader grit ranges", () => {
+  for (const q of [
+    "P36",
+    "P-36",
+    "36 grit",
+    "36 grit sheets",
+    "p36 sand paper",
+    "P36 defense",
+    "ammunition manufacturer",
+  ]) {
+    assert.equal(find(q)[0], "P36 Sandpaper Sheets", q);
+  }
+  assert.deepEqual(find("", { grit: "36", app: "defence" }), [
+    "P36 Sandpaper Sheets",
+  ]);
+  assert.ok(find("P36").includes("Emery Cloth Roll"));
+});
+test("P36 sheets only match their exact grade and confirmed details", () => {
+  for (const f of [
+    { grit: "35" },
+    { grit: "37" },
+    { mode: "Wet" },
+    { grain: "Aluminium Oxide" },
+    { app: "firearm" },
+  ]) {
+    assert.deepEqual(find("", { category: "p36-sandpaper-sheets", ...f }), []);
+  }
+});

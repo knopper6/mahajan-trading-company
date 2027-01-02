@@ -66,6 +66,7 @@ with sync_playwright() as w:
             "/catalog",
             "/contact",
             "/products/waterproof-sandpaper",
+            "/products/p36-sandpaper-sheets",
             "/punjab",
             "/grit-guide",
             "/automotive-paint-sandpaper",
@@ -103,7 +104,7 @@ with sync_playwright() as w:
             return document.elementFromPoint(box.left+box.width/2,box.top+box.height/2)?.closest("a") === pin
           })
         }"""), width
-    assert p.locator(".families [aria-label^='WhatsApp quote for']").count() == 13
+    assert p.locator(".families [aria-label^='WhatsApp quote for']").count() == 14
     product_paths = {x for x in urls if x.startswith("/products/")}
     assert (
         set(
@@ -143,9 +144,24 @@ with sync_playwright() as w:
         p.wait_for_selector("#empty", state="hidden")
         assert not p.locator(".grades [aria-current]").count()
         assert (
-            p.locator("#count").inner_text() == "13 product groups · 29 specifications"
+            p.locator("#count").inner_text() == "14 product groups · 30 specifications"
         )
     p.evaluate("window.open=url=>window.draft=url")
+    p.click('[data-grit="36"]')
+    assert (
+        p.locator("#results a").first.get_attribute("href")
+        == "/products/p36-sandpaper-sheets"
+    )
+    p.click("[data-quote-sheet]")
+    assert p.input_value('#quote [name="Category"]') == "p36-sandpaper-sheets"
+    assert p.input_value('#quote [name="Product"]') == "P36 Sandpaper Sheets"
+    assert p.input_value('#quote [name="Grit"]') == "P36"
+    p.fill('#quote [name="Quantity"]', "25 sheets")
+    p.select_option("#quote [name=Category]", "sanding-belts")
+    assert not p.input_value('#quote [name="Product"]') and not p.input_value(
+        '#quote [name="Grit"]'
+    )
+    assert p.input_value('#quote [name="Quantity"]') == "25 sheets"
     for buyer in ("Retail", "Wholesale", "Dealership"):
         p.click(f'[data-buyer="{buyer}"]')
         assert p.input_value('#quote [name="Enquiry type"]') == buyer
@@ -153,6 +169,12 @@ with sync_playwright() as w:
     p.click("#quote button")
     message = parse_qs(urlsplit(p.evaluate("window.draft")).query)["text"][0]
     assert "Enquiry type: Dealership" in message and "Sanding Belts" in message
+    p.goto(base + "/products/p36-sandpaper-sheets")
+    p.get_by_text("Detailed quote", exact=True).click()
+    p.evaluate("window.open=url=>window.draft=url")
+    p.click("#quote button")
+    message = parse_qs(urlsplit(p.evaluate("window.draft")).query)["text"][0]
+    assert "Product: P36 Sandpaper Sheets" in message and "Grit: P36" in message
     p.goto(base + "/catalog")
     p.wait_for_selector("#count")
     p.fill("[name=q]", "waterproof 1200 grit")
@@ -165,7 +187,7 @@ with sync_playwright() as w:
     assert p.is_visible("#empty")
     p.click("button[type=reset]")
     p.wait_for_selector("#empty", state="hidden")
-    assert p.locator("tbody tr[data-group]:visible").count() == 29
+    assert p.locator("tbody tr[data-group]:visible").count() == 30
     p.set_viewport_size({"width": 320, "height": 700})
     p.focus("#toggle")
     p.keyboard.press("Enter")

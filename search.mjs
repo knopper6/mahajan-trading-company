@@ -1,4 +1,5 @@
 const aliases = [
+  [/\bdefense\b/g, "defence"],
   [/\bsand\s*papers?\b/g, "sandpaper"],
   [/\bwater\s*proof\b/g, "waterproof"],
   [/\bdisks?\b|\bdiscs\b/g, "disc"],

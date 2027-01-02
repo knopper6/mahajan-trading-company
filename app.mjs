@@ -89,6 +89,30 @@ if (form) {
     form.querySelector("[role=status]").textContent = "";
   };
   form.oninput = update;
+  const grit = form.elements.Grit;
+  const sheet = form.dataset.sheet;
+  const grade = form.dataset.grade;
+  const sheetName = [...category.options].find((o) => o.value === sheet)?.text;
+  if (sheet && sheetName && grade) {
+    const chooseSheet = () => {
+      category.value = sheet;
+      product.value = sheetName;
+      grit.value = grade;
+      update();
+    };
+    if (category.value === sheet) chooseSheet();
+    for (const link of all("[data-quote-sheet]")) {
+      if (link.dataset.quoteSheet === sheet)
+        link.addEventListener("click", chooseSheet);
+    }
+    category.addEventListener("change", () => {
+      if (category.value === sheet) chooseSheet();
+      else if (product.value === sheetName) {
+        product.value = "";
+        if (grit.value === grade) grit.value = "";
+      }
+    });
+  }
   for (const link of all("[data-buyer]")) {
     link.addEventListener("click", () => {
       form.elements["Enquiry type"].value = link.dataset.buyer;
@@ -106,8 +130,11 @@ if (form) {
     }
     if (form.dataset.busy) return;
     const fields = new FormData(form);
-    if (category.value)
-      fields.set("Category", category.selectedOptions[0].textContent);
+    if (category.value) {
+      const name = category.selectedOptions[0].textContent;
+      if (name === product.value) fields.delete("Category");
+      else fields.set("Category", name);
+    }
     const lines = [...fields]
       .filter(([, v]) => String(v).trim())
       .map(([k, v]) => k + ": " + String(v).trim());
