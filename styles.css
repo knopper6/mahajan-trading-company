@@ -387,6 +387,10 @@ table {
   font-size: 14px;
   margin: 30px 0;
 }
+th,
+td .btn {
+  white-space: nowrap;
+}
 th {
   background: var(--ink);
   color: white;
